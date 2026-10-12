@@ -4,6 +4,7 @@ import argparse
 import asyncio
 from datetime import datetime
 import logging
+from pathlib import Path
 import sys
 
 import aiofiles
@@ -12,6 +13,7 @@ import orjson
 from .absence import Absence
 from .bakalari import Bakalari
 from .datastructure import Credentials, Schools
+from .homeworks import Homeworks
 from .komens import Komens, MessageContainer
 from .logger_api import configure_logging
 from .marks import Marks
@@ -381,6 +383,57 @@ async def absence(args, bakalari):
         return
 
     print(report.format())
+
+
+async def homeworks(args, bakalari):  # noqa: C901
+    """Homeworks command."""
+    hw = Homeworks(bakalari=bakalari)
+
+    if getattr(args, "hw_count", False):
+        print(await hw.count_actual())
+        return
+
+    for hw_id, finished in (
+        (getattr(args, "hw_mark_done", None), True),
+        (getattr(args, "hw_mark_undone", None), False),
+    ):
+        if hw_id:
+            print(await hw.set_finished(hw_id, finished=finished))
+            return
+
+    if getattr(args, "hw_attachment", None):
+        result = await hw.get_attachment(args.hw_attachment)
+        if not isinstance(result, tuple):
+            print("Přílohu se nepodařilo stáhnout.")
+            return
+        filename, filedata = result
+        # The filename comes from the server, so keep only its last component
+        name = Path(filename).name
+        await wb("attachment" if name in ("", ".", "..") else name, filedata)
+        return
+
+    dates = {}
+    for key, arg in (("from_date", "hw_from"), ("to_date", "hw_to")):
+        if value := getattr(args, arg, None):
+            try:
+                dates[key] = datetime.fromisoformat(value).date()
+            except Exception as ex:
+                print(f"Neplatný formát data: {value} (očekáváno YYYY-MM-DD) — {ex}")
+                return
+
+    homework_list = await hw.fetch_homeworks(**dates)
+    items = (
+        homework_list.get_unfinished()
+        if getattr(args, "hw_unfinished", False)
+        else homework_list
+    )
+
+    if getattr(args, "hw_save", None):
+        await w(args.hw_save, [i.as_dict() for i in items])
+        return
+
+    for item in items:
+        print(str(item))
 
 
 async def runme(args):  # noqa: C901
@@ -825,6 +878,62 @@ def main() -> None:
         help="Uloží absenci do souboru (JSON).",
     )
     absence_parser.set_defaults(func=absence)
+
+    # Homeworks command
+    homeworks_parser = subparser.add_parser("homeworks", help="Domácí úkoly")
+    homeworks_action = homeworks_parser.add_mutually_exclusive_group()
+    homeworks_action.add_argument(
+        "-c",
+        "--count",
+        dest="hw_count",
+        action="store_true",
+        help="Vypíše počet aktuálních nehotových úkolů.",
+    )
+    homeworks_action.add_argument(
+        "-s",
+        "--save",
+        dest="hw_save",
+        metavar="SOUBOR.json",
+        help="Uloží úkoly do souboru (JSON).",
+    )
+    homeworks_action.add_argument(
+        "--mark-done",
+        dest="hw_mark_done",
+        metavar="ID_úkolu",
+        help="Označí úkol jako hotový.",
+    )
+    homeworks_action.add_argument(
+        "--mark-undone",
+        dest="hw_mark_undone",
+        metavar="ID_úkolu",
+        help="Označí úkol jako nehotový.",
+    )
+    homeworks_action.add_argument(
+        "--attachment",
+        dest="hw_attachment",
+        metavar="ID_přílohy",
+        help="Stáhne přílohu úkolu.",
+    )
+    homeworks_parser.add_argument(
+        "--from",
+        dest="hw_from",
+        metavar="YYYY-MM-DD",
+        help="Pouze úkoly zadané nebo s termínem odevzdání od tohoto data.",
+    )
+    homeworks_parser.add_argument(
+        "--to",
+        dest="hw_to",
+        metavar="YYYY-MM-DD",
+        help="Pouze úkoly zadané nebo s termínem odevzdání do tohoto data.",
+    )
+    homeworks_parser.add_argument(
+        "-u",
+        "--unfinished",
+        dest="hw_unfinished",
+        action="store_true",
+        help="Pouze úkoly, které nejsou označené jako hotové.",
+    )
+    homeworks_parser.set_defaults(func=homeworks)
 
     if len(sys.argv) == 1:
         parser.print_help()
