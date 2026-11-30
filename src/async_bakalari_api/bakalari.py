@@ -241,19 +241,23 @@ class Bakalari:
 
         responses = await asyncio.gather(*tasks, return_exceptions=True)
 
-        for response_town in responses:
-            if isinstance(response_town, Exception):
-                log.error("Town fetch failed: %s", response_town)
+        for task, response_town in zip(tasks, responses, strict=True):
+            town_name = task.get_name()
+            if isinstance(response_town, BaseException):
+                log.error("Town fetch failed for %r: %s", town_name, response_town)
+                _schools_list.failed_towns.append(town_name)
                 continue
             if not isinstance(response_town, dict):
-                log.error("Invalid town response: %r", type(response_town))
+                log.error(
+                    "Invalid town response for %r: %r", town_name, type(response_town)
+                )
+                _schools_list.failed_towns.append(town_name)
                 continue
 
             schools = response_town.get("schools")
             if not isinstance(schools, list):
-                log.error(
-                    "Invalid schools payload for town %r", response_town.get("name")
-                )
+                log.error("Invalid schools payload for town %r", town_name)
+                _schools_list.failed_towns.append(town_name)
                 continue
 
             for _schools in schools:
@@ -264,6 +268,13 @@ class Bakalari:
                     api_point=_schools.get("schoolUrl", ""),
                     town=response_town.get("name", ""),
                 )
+
+        if _schools_list.failed_towns:
+            log.warning(
+                "School list is incomplete: %d of %d towns failed",
+                len(_schools_list.failed_towns),
+                len(tasks),
+            )
 
         self.schools = _schools_list
 
