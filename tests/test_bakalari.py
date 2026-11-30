@@ -799,6 +799,9 @@ async def test_schools_list_error_branches(monkeypatch):
 
     result = await bak.schools_list()
     assert result.get_url("Good") == "endpoint"
+    # Towns that failed or returned garbage are reported so callers know the
+    # list is incomplete. T4 answered with a list, only its entries were bad.
+    assert result.failed_towns == ["T1", "T2", "T3"]
     await bak.__aexit__()
 
 
