@@ -204,7 +204,14 @@ def test_parse_tolerates_garbage(caplog: pytest.LogCaptureFixture):
             {"Date": "2020-02-30T00:00:00+01:00", "Ok": 1},  # invalid date
             {"Ok": 1},  # missing date
             "garbage",
-            {"Date": "2024-03-04", "Ok": "3", "Missed": None, "Late": True},
+            {
+                "Date": "2024-03-04",
+                "Ok": "3",
+                "Missed": None,
+                "Late": True,
+                "Soon": "many",
+                "School": [1],
+            },
         ],
         "AbsencesPerSubject": [
             {"LessonsCount": 10, "Base": 1},  # no name
@@ -222,6 +229,8 @@ def test_parse_tolerates_garbage(caplog: pytest.LogCaptureFixture):
     assert day.ok == 3
     assert day.missed == 0
     assert day.late == 0  # bool is not a counter
+    assert day.soon == 0  # non-numeric string
+    assert day.school == 0  # non-numeric type
     assert len(report.subjects) == 1
     assert report.subjects[0].percentage is None  # no lessons taught yet
     assert report.percentage is None
