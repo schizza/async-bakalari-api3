@@ -9,6 +9,7 @@ import sys
 import aiofiles
 import orjson
 
+from .absence import Absence
 from .bakalari import Bakalari
 from .datastructure import Credentials, Schools
 from .komens import Komens, MessageContainer
@@ -359,6 +360,27 @@ async def timetable(args, bakalari):
         week = await tt.fetch_actual(for_date=date_val, context=ctx)
 
     print(week.format_week())
+
+
+async def absence(args, bakalari):
+    """Absence command."""
+    report = await Absence(bakalari=bakalari).fetch()
+
+    if getattr(args, "absence_save", None):
+        await w(args.absence_save, report.as_dict())
+        print(f"Absence uložena do {args.absence_save}")
+        return
+
+    if getattr(args, "absence_days", False):
+        for day in report.days_with_absence():
+            print(
+                f"{day.date.isoformat()}  omluvené: {day.ok}  neomluvené: {day.missed}  "
+                f"nerozhodnuté: {day.unsolved}  pozdní: {day.late}  brzké odchody: {day.soon}  "
+                f"školní akce: {day.school}  distanční: {day.distance_teaching}"
+            )
+        return
+
+    print(report.format())
 
 
 async def runme(args):  # noqa: C901
@@ -784,6 +806,25 @@ def main() -> None:
         help="ID studenta (studentId) pro zobrazení rozvrhu.",
     )
     timetable_parser.set_defaults(func=timetable)
+
+    # Absence command
+    absence_parser = subparser.add_parser("absence", help="Absence (absence)")
+    absence_action = absence_parser.add_mutually_exclusive_group()
+    absence_action.add_argument(
+        "-d",
+        "--days",
+        dest="absence_days",
+        action="store_true",
+        help="Vypíše dny s absencí místo souhrnu.",
+    )
+    absence_action.add_argument(
+        "-s",
+        "--save",
+        dest="absence_save",
+        metavar="SOUBOR.json",
+        help="Uloží absenci do souboru (JSON).",
+    )
+    absence_parser.set_defaults(func=absence)
 
     if len(sys.argv) == 1:
         parser.print_help()
