@@ -77,6 +77,10 @@ class EndPoint(Enum):
         "endpoint": "/api/3/timetable/permanent",
         "method": "get",
     }
+    ABSENCE_STUDENT = {
+        "endpoint": "/api/3/absence/student",
+        "method": "get",
+    }
 
     def get(self, key: str) -> Any:
         """Get key value."""
