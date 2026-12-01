@@ -11,7 +11,7 @@ bakalari -h
 
 usage: bakalari [-h] [-N] [-F jméno heslo] [-Ff SOUBOR] [-C] [-cf soubor s tokeny] [--auto_cache soubor s tokeny]
                 [-t Město] [-s ŠKOLA] [-sf SOUBOR.json] [-r | -nr] [-v]
-                {schools,komens,timetable} ...
+                {schools,komens,marks,request,timetable,absence} ...
 
 Bakalari DEMO App
 
@@ -47,10 +47,11 @@ Přihlášení (požadováno):
                         Použít automatické kešování tokenů. Povinný je parametr jméno souboru do kterého se má kešovat.
 
 Seznam příkazů:
-  {schools,komens,timetable}
+  {schools,komens,marks,request,timetable,absence}
     schools             Seznam škol
     komens              Komens
     timetable           Rozvrh (timetable)
+    absence             Absence (absence)
 ```
 
 ## Rozvrh (timetable)
@@ -73,3 +74,19 @@ options:
 
 !!! note ""
     Globální přepínače `-r/--recursive` a `-nr/--no-recursive` ovlivňují, jak se vyhledává škola/město (podřetězcově vs. pomocí prefixu).
+
+## Absence (absence)
+
+```shell
+bakalari absence -h
+usage: bakalari absence [-h] [-d | -s SOUBOR.json]
+
+options:
+  -h, --help            show this help message and exit
+  -d, --days            Vypíše dny s absencí místo souhrnu.
+  -s, --save SOUBOR.json
+                        Uloží absenci do souboru (JSON).
+```
+
+Bez přepínače vypíše souhrn: počty hodin za školní rok, celkové procento zameškaných hodin s hranicí školy a tabulku po předmětech.
+Rozpis po předmětech a procento jsou dostupné jen tehdy, když ho škola poskytuje (oprávnění `ShowAbsencePercentage`).
