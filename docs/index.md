@@ -15,6 +15,7 @@ Seznam všech škol zapojených do programu Bakaláři lze získat též z [toho
 - [Komens – zprávy (příchozí, přílohy)](komens/index.md)
 - [Marks – známky a statistiky](marks/index.md)
 - [Timetable – rozvrh (aktuální i stálý)](timetable/index.md)
+- [Absence – absence po dnech a předmětech](absence/index.md)
 
 ## Instalace
 

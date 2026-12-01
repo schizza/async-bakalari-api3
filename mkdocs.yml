@@ -82,6 +82,8 @@ nav:
       - Přehled API: marks/api.md
   - Timetable:
       - timetable/index.md
+  - Absence:
+      - absence/index.md
   - CLI:
       - cli/index.md
       - Seznam škol: cli/seznam_skol.md
