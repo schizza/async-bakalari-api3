@@ -242,10 +242,12 @@ class AbsenceReport:
         """Return a human readable summary of the report."""
         totals = self.totals
         lines = [
-            f"omluvené: {totals.ok}  neomluvené: {totals.missed}  "
-            f"nerozhodnuté: {totals.unsolved}  pozdní příchody: {totals.late}  "
-            f"brzké odchody: {totals.soon}  školní akce: {totals.school}  "
-            f"distanční: {totals.distance_teaching}",
+            (
+                f"omluvené: {totals.ok}  neomluvené: {totals.missed}  "
+                f"nerozhodnuté: {totals.unsolved}  pozdní příchody: {totals.late}  "
+                f"brzké odchody: {totals.soon}  školní akce: {totals.school}  "
+                f"distanční: {totals.distance_teaching}"
+            ),
         ]
         if self.percentage is not None:
             threshold = (
