@@ -5,13 +5,15 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field
 from datetime import date, datetime
 import logging
-from typing import Any
+from types import TracebackType
+from typing import Any, Self
 from urllib.parse import quote
 
 from dateutil import parser as dt_parser
 
 from .bakalari import Bakalari
 from .const import EndPoint
+from .exceptions import Ex
 
 log = logging.getLogger(__name__)
 
@@ -106,7 +108,11 @@ class HomeworkList(list[Homework]):
         return None
 
     def get_unfinished(self) -> list[Homework]:
-        """Get homeworks the student has not marked as finished."""
+        """Get homeworks the student has not marked as finished.
+
+        The result includes homeworks that are done or closed by the teacher,
+        so it can be longer than `Homeworks.count_actual`.
+        """
         return [hw for hw in self if not hw.finished]
 
     def get_homeworks_by_subject(self, subject: str) -> list[Homework]:
@@ -150,6 +156,20 @@ class Homeworks:
         self.bakalari: Bakalari = bakalari
         self.homeworks: HomeworkList = HomeworkList()
 
+    async def __aenter__(self) -> Self:
+        """Support usage as an async context manager."""
+        await self.bakalari.__aenter__()
+        return self
+
+    async def __aexit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc: BaseException | None,
+        tb: TracebackType | None,
+    ) -> None:
+        """Close the underlying Bakalari session on context exit."""
+        await self.bakalari.__aexit__(exc_type, exc, tb)
+
     async def fetch_homeworks(
         self,
         from_date: datetime | date | None = None,
@@ -159,6 +179,9 @@ class Homeworks:
 
         The server returns homeworks assigned or due between `from_date` and
         `to_date`. It defaults to 14 days back and 1 day ahead.
+
+        Raises:
+            Ex.InvalidResponse: when the server does not return a JSON object.
 
         """
         params: dict[str, str] = {}
@@ -173,14 +196,32 @@ class Homeworks:
             params=params or None,
         )
 
-        self.homeworks = self._parse_homeworks(data if isinstance(data, dict) else {})
+        if not isinstance(data, dict):
+            raise Ex.InvalidResponse(
+                f"Homeworks endpoint returned {type(data).__name__}, expected an object"
+            )
+
+        self.homeworks = self._parse_homeworks(data)
         return self.homeworks
 
     async def count_actual(self) -> int:
-        """Return number of active homeworks the student has not finished."""
-        return int(
-            await self.bakalari.send_auth_request(EndPoint.HOMEWORKS_COUNT_ACTUAL) or 0
-        )
+        """Return the server's count of homeworks still to be done.
+
+        On real data the count matches homeworks with both `Done` and
+        `Finished` false. `HomeworkList.get_unfinished` checks `Finished`
+        only, so it can return more homeworks than this count.
+
+        Raises:
+            Ex.InvalidResponse: when the server does not return a number.
+
+        """
+        data = await self.bakalari.send_auth_request(EndPoint.HOMEWORKS_COUNT_ACTUAL)
+        if isinstance(data, bool) or not isinstance(data, int):
+            raise Ex.InvalidResponse(
+                f"Homeworks count endpoint returned {type(data).__name__}, "
+                "expected a number"
+            )
+        return data
 
     async def set_finished(self, id: str, finished: bool = True) -> bool:
         """Mark homework as finished or unfinished by the student.
@@ -226,6 +267,7 @@ class Homeworks:
 
     @staticmethod
     def _parse_homework(hw: dict[str, Any]) -> Homework:
+        """Parse one homework entry, raise ValueError when it has no ID."""
         hw_id = hw.get("ID")
         if hw_id is None or hw_id == "":
             raise ValueError("Homework has no ID")
@@ -257,16 +299,19 @@ class Homeworks:
 
 
 def _format_date(value: datetime | date) -> str:
+    """Format a date as the `YYYY-MM-DD` string the API expects."""
     if isinstance(value, datetime):
         value = value.date()
     return value.strftime("%Y-%m-%d")
 
 
 def _parse_datetime(value: str | None) -> datetime | None:
+    """Parse an API datetime string, `None` when it is missing or empty."""
     return dt_parser.parse(value) if value else None
 
 
 def _parse_entity(value: dict[str, Any] | None) -> HomeworkEntity | None:
+    """Parse a class, group, subject or teacher, `None` when it is missing."""
     if not value:
         return None
     return HomeworkEntity(

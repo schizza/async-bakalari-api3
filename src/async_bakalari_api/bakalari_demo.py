@@ -389,6 +389,34 @@ async def homeworks(args, bakalari):  # noqa: C901
     """Homeworks command."""
     hw = Homeworks(bakalari=bakalari)
 
+    action = next(
+        (
+            flag
+            for flag, attr in (
+                ("--count", "hw_count"),
+                ("--mark-done", "hw_mark_done"),
+                ("--mark-undone", "hw_mark_undone"),
+                ("--attachment", "hw_attachment"),
+            )
+            if getattr(args, attr, None)
+        ),
+        None,
+    )
+    ignored = [
+        flag
+        for flag, attr in (
+            ("--from", "hw_from"),
+            ("--to", "hw_to"),
+            ("--unfinished", "hw_unfinished"),
+        )
+        if getattr(args, attr, None)
+    ]
+    if action and ignored:
+        print(
+            f"Upozornění: {', '.join(ignored)} se s {action} nepoužije.",
+            file=sys.stderr,
+        )
+
     if getattr(args, "hw_count", False):
         print(await hw.count_actual())
         return

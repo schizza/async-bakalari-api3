@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 from datetime import date, datetime
+from typing import cast
 
+from async_bakalari_api.bakalari import Bakalari
 from async_bakalari_api.const import EndPoint
+from async_bakalari_api.exceptions import Ex
 from async_bakalari_api.homeworks import Homeworks
 import pytest
 
@@ -67,6 +70,17 @@ class DummyBakalari:
         """Initialize the DummyBakalari instance."""
         self.calls: list[tuple[EndPoint, dict]] = []
         self.payload = payload
+        self.entered = 0
+        self.exited = 0
+
+    async def __aenter__(self):
+        """Count context entries."""
+        self.entered += 1
+        return self
+
+    async def __aexit__(self, *_exc_info: object) -> None:
+        """Count context exits."""
+        self.exited += 1
 
     async def send_auth_request(self, request_endpoint: EndPoint, **kwargs):
         """Record the request and return the canned payload."""
@@ -76,11 +90,16 @@ class DummyBakalari:
         return self.payload
 
 
+def homeworks_for(dummy: DummyBakalari) -> Homeworks:
+    """Return a Homeworks client backed by the stub."""
+    return Homeworks(cast(Bakalari, dummy))
+
+
 @pytest.mark.asyncio
 async def test_fetch_homeworks_parses_payload():
     """Test parsing of all homework fields."""
     dummy = DummyBakalari(build_sample_payload())
-    hw = Homeworks(dummy)  # pyright: ignore[]
+    hw = homeworks_for(dummy)
 
     result = await hw.fetch_homeworks()
 
@@ -109,7 +128,7 @@ async def test_fetch_homeworks_parses_payload():
 async def test_fetch_homeworks_sends_date_params():
     """Test that from/to dates are sent as query params."""
     dummy = DummyBakalari({"Homeworks": []})
-    hw = Homeworks(dummy)  # pyright: ignore[]
+    hw = homeworks_for(dummy)
 
     result = await hw.fetch_homeworks(
         from_date=datetime(2026, 10, 1, 12, 30), to_date=date(2026, 10, 31)
@@ -121,11 +140,13 @@ async def test_fetch_homeworks_sends_date_params():
 
 @pytest.mark.asyncio
 async def test_fetch_homeworks_handles_empty_and_invalid_entries():
-    """Test that missing data gives an empty list and bad entries are skipped."""
-    hw = Homeworks(DummyBakalari(None))  # pyright: ignore[]
-    assert await hw.fetch_homeworks() == []
+    """Test that a non-object response raises and bad entries are skipped."""
+    for bad in (None, ["not", "a", "dict"]):
+        hw = homeworks_for(DummyBakalari(bad))
+        with pytest.raises(Ex.InvalidResponse):
+            await hw.fetch_homeworks()
 
-    hw = Homeworks(DummyBakalari(["not", "a", "dict"]))  # pyright: ignore[]
+    hw = homeworks_for(DummyBakalari({}))
     assert await hw.fetch_homeworks() == []
 
     payload = {
@@ -148,7 +169,7 @@ async def test_fetch_homeworks_handles_empty_and_invalid_entries():
             },
         ]
     }
-    hw = Homeworks(DummyBakalari(payload))  # pyright: ignore[]
+    hw = homeworks_for(DummyBakalari(payload))
     result = await hw.fetch_homeworks()
 
     assert len(result) == 2
@@ -168,7 +189,7 @@ async def test_fetch_homeworks_handles_empty_and_invalid_entries():
 @pytest.mark.asyncio
 async def test_homework_list_helpers():
     """Test lookup and filter helpers on HomeworkList."""
-    hw = Homeworks(DummyBakalari(build_sample_payload()))  # pyright: ignore[]
+    hw = homeworks_for(DummyBakalari(build_sample_payload()))
     result = await hw.fetch_homeworks()
 
     assert result.get_homework_by_id("HW2").id == "HW2"
@@ -191,7 +212,7 @@ async def test_homework_list_helpers():
 @pytest.mark.asyncio
 async def test_homework_formatting_and_json():
     """Test string output and JSON representation."""
-    hw = Homeworks(DummyBakalari(build_sample_payload()))  # pyright: ignore[]
+    hw = homeworks_for(DummyBakalari(build_sample_payload()))
     result = await hw.fetch_homeworks()
 
     text = str(result)
@@ -208,9 +229,7 @@ async def test_homework_formatting_and_json():
         {"id": "A1", "name": "zadani.pdf", "type": "pdf", "size": 1234}
     ]
 
-    minimal = Homeworks(DummyBakalari(None))._parse_homework(
-        {"ID": "X", "Notice": "pozor"}
-    )  # pyright: ignore[]  # noqa: SLF001
+    minimal = Homeworks._parse_homework({"ID": "X", "Notice": "pozor"})
     assert "poznámka: pozor" in str(minimal)
     assert minimal.as_dict()["date_start"] is None
 
@@ -219,36 +238,50 @@ async def test_homework_formatting_and_json():
 async def test_count_actual():
     """Test count of active homeworks."""
     dummy = DummyBakalari(2)
-    assert await Homeworks(dummy).count_actual() == 2  # pyright: ignore[]
+    assert await homeworks_for(dummy).count_actual() == 2
     assert dummy.calls == [(EndPoint.HOMEWORKS_COUNT_ACTUAL, {})]
 
-    assert await Homeworks(DummyBakalari(None)).count_actual() == 0  # pyright: ignore[]
+    assert await homeworks_for(DummyBakalari(0)).count_actual() == 0
+
+    for bad in (None, True, "2", {"Count": 2}):
+        with pytest.raises(Ex.InvalidResponse):
+            await homeworks_for(DummyBakalari(bad)).count_actual()
+
+
+@pytest.mark.asyncio
+async def test_async_context_manager():
+    """Test that the client enters and exits the Bakalari session."""
+    dummy = DummyBakalari({"Homeworks": []})
+    async with homeworks_for(dummy) as hw:
+        assert dummy.entered == 1
+        assert await hw.fetch_homeworks() == []
+    assert dummy.exited == 1
 
 
 @pytest.mark.asyncio
 async def test_get_attachment():
     """Test attachment download and error handling."""
     dummy = DummyBakalari(["zadani.pdf", b"data"])
-    assert await Homeworks(dummy).get_attachment("A1") == ("zadani.pdf", b"data")  # pyright: ignore[]
+    assert await homeworks_for(dummy).get_attachment("A1") == ("zadani.pdf", b"data")
     assert dummy.calls == [(EndPoint.KOMENS_ATTACHMENT, {"extend": "/A1"})]
 
     dummy = DummyBakalari(["a b.pdf", b"data"])
-    await Homeworks(dummy).get_attachment("U   4AAAAG")  # pyright: ignore[]
+    await homeworks_for(dummy).get_attachment("U   4AAAAG")
     assert dummy.calls[0][1] == {"extend": "/U%20%20%204AAAAG"}
 
     failing = DummyBakalari(RuntimeError("boom"))
-    assert await Homeworks(failing).get_attachment("A1") is False  # pyright: ignore[]
+    assert await homeworks_for(failing).get_attachment("A1") is False
 
 
 @pytest.mark.asyncio
 async def test_set_finished():
     """Test marking homework as finished and unfinished."""
     dummy = DummyBakalari(True)
-    assert await Homeworks(dummy).set_finished("HW1") is True  # pyright: ignore[]
+    assert await homeworks_for(dummy).set_finished("HW1") is True
     assert dummy.calls == [
         (EndPoint.HOMEWORKS_STUDENT_DONE, {"extend": "/HW1/student-done/true"})
     ]
 
     dummy = DummyBakalari(True)
-    assert await Homeworks(dummy).set_finished("ZSQCVE[IMJ", finished=False) is True  # pyright: ignore[]
+    assert await homeworks_for(dummy).set_finished("ZSQCVE[IMJ", finished=False) is True
     assert dummy.calls[0][1] == {"extend": "/ZSQCVE%5BIMJ/student-done/false"}
