@@ -915,7 +915,7 @@ def main() -> None:
         "--count",
         dest="hw_count",
         action="store_true",
-        help="Vypíše počet aktuálních nehotových úkolů.",
+        help="Vypíše počet úkolů, které jsou podle serveru ještě k udělání.",
     )
     homeworks_action.add_argument(
         "-s",
