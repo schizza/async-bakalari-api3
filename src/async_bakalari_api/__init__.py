@@ -5,6 +5,7 @@ from .bakalari import Bakalari
 from .bakalari_demo import main
 from .datastructure import Credentials, Schools
 from .exceptions import Ex
+from .homeworks import Homeworks
 from .komens import Komens
 from .logger_api import configure_logging
 from .marks import Marks
@@ -18,6 +19,7 @@ __all__ = [
     "Ex",
     "main",
     "Schools",
+    "Homeworks",
     "Komens",
     "Marks",
     "Timetable",

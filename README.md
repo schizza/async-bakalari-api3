@@ -33,5 +33,11 @@ Features that are stable and working:
 
 - fetching timetable
 
+- fetching homeworks
+  - homeworks assigned or due in a date range
+  - mark homework as finished or unfinished
+  - count of homeworks still to be done, as reported by the server
+  - download attachments
+
 
 Any suggestions are welcomed.
