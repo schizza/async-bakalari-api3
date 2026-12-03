@@ -1,5 +1,6 @@
 """Async client to communicate with Bakalari API v3."""
 
+from .absence import Absence, AbsenceReport
 from .bakalari import Bakalari
 from .bakalari_demo import main
 from .datastructure import Credentials, Schools
@@ -10,6 +11,8 @@ from .marks import Marks
 from .timetable import Timetable
 
 __all__ = [
+    "Absence",
+    "AbsenceReport",
     "Bakalari",
     "Credentials",
     "Ex",
