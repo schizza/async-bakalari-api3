@@ -226,8 +226,12 @@ class Homeworks:
     async def set_finished(self, id: str, finished: bool = True) -> bool:
         """Mark homework as finished or unfinished by the student.
 
+        Errors are raised by the API client, so a response that is not an
+        explicit ``false`` means the server accepted the change. That covers
+        the documented ``true`` body as well as an empty ``204 No Content``.
+
         Returns:
-            True when the server accepts the change.
+            True when the server accepts the change, False when it refuses it.
 
         """
         state = "true" if finished else "false"
@@ -235,7 +239,7 @@ class Homeworks:
             EndPoint.HOMEWORKS_STUDENT_DONE,
             extend=f"/{quote(id, safe='')}/student-done/{state}",
         )
-        return bool(result)
+        return result is not False
 
     async def get_attachment(self, id: str) -> tuple[str, bytes] | bool:
         """Download homework attachment.

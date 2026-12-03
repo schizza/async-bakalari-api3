@@ -285,3 +285,8 @@ async def test_set_finished():
     dummy = DummyBakalari(True)
     assert await homeworks_for(dummy).set_finished("ZSQCVE[IMJ", finished=False) is True
     assert dummy.calls[0][1] == {"extend": "/ZSQCVE%5BIMJ/student-done/false"}
+
+    # 204 No Content comes back from the API client as None and is a success.
+    assert await homeworks_for(DummyBakalari(None)).set_finished("HW1") is True
+    # Only an explicit false from the server is a refusal.
+    assert await homeworks_for(DummyBakalari(False)).set_finished("HW1") is False
