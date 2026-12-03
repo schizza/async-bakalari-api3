@@ -109,6 +109,10 @@ class Schools:
 
         self.school_list: list[School] = []
         self.towns_list: UniqueTowns = UniqueTowns()
+        # Towns whose school list could not be fetched or parsed. A non-empty
+        # list means `school_list` is incomplete; callers that cache the result
+        # should keep their previous copy instead.
+        self.failed_towns: list[str] = []
 
     def __len__(self) -> int:
         """Return number of schools in the list."""
