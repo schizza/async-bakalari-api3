@@ -48,10 +48,10 @@ class AttachmentsRegistry:
         """Format string representation of data."""
         return self.__str__()
 
-    def as_json(self) -> str:
-        """Return JSON fragment of attachment."""
+    def as_json(self) -> dict[str, str]:
+        """Return the attachment as a JSON-serializable dict."""
 
-        return f"{{'id': {self.id}, 'name': {self.name}}}"
+        return {"id": self.id, "name": self.name}
 
 
 class MessageContainer:
@@ -135,8 +135,8 @@ class MessageContainer:
         """Format string representation of data."""
         return self.__str__()
 
-    def attachments_as_json(self) -> list[str]:
-        """Return JSON fragment of attachments."""
+    def attachments_as_json(self) -> list[dict[str, str]]:
+        """Return attachments as a list of JSON-serializable dicts."""
         return [a.as_json() for a in self.attachments]
 
     def isattachments(self) -> bool:
