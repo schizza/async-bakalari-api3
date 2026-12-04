@@ -12,6 +12,7 @@ from async_bakalari_api.komens import (
     MessageContainer,
     Messages,
 )
+import orjson
 import pytest
 
 fs = "http://fake_server"
@@ -181,6 +182,12 @@ async def test_get_unread_messages():
         assert isinstance(msgs, list)
         assert len(msgs) == 1
         assert msgs[0].isattachments() is True
+        assert msgs[0].attachments_as_json() == [
+            {"id": "fake_attachment_id1", "name": "fake_atachement_name1"}
+        ]
+        assert orjson.loads(msgs[0].as_json())["attachments"] == [
+            {"id": "fake_attachment_id1", "name": "fake_atachement_name1"}
+        ]
         assert format(msgs[0]) == (
             "Message id: fake_id1\n"
             "title: \n"
