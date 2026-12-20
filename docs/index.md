@@ -187,5 +187,5 @@ Pokud chcete data z Bakalářů na nástěnce v Home Assistantu, nemusíte nic p
 
 ## Co ještě chybí
 
-Z [dokumentace API](https://github.com/bakalari-api/bakalari-api-v3/tree/master/moduly) knihovna zatím nepokrývá odesílání zpráv v Komens, předvídač průměru, pověřence GDPR a učitelskou třídní knihu.
+Z [dokumentace API](https://github.com/bakalari-api/bakalari-api-v3/tree/master/moduly) knihovna zatím nepokrývá odesílání zpráv v Komens, pověřence GDPR a učitelskou třídní knihu.
 Návrhy a hlášení chyb vítám v [Issues](https://github.com/schizza/async-bakalari-api3/issues).

@@ -70,6 +70,10 @@ class Marks:
     ) -> tuple[set[str], list[FlatMark]]: ...
 
     async def get_all_marks_summary(self) -> dict[str, str]: ...
+    async def count_new(self) -> int: ...
+    async def what_if(
+        self, subject_id: str, new_marks: Iterable[PredictedMark | tuple[str, int] | str]
+    ) -> WhatIfResult: ...
 ```
 
 - `async_sign_marks(subjects)` - podepíše známky v předmětech se zadanými ID
@@ -87,3 +91,5 @@ class Marks:
 - `get_snapshot_for_school_year(school_year, order="desc")` - vytvoří snapshot za zadaný školní rok (od-do)
 - `diff_ids(previous_ids, ...)` - porovná ID známek s předchozí sadou a vrátí nová ID spolu s novými položkami
 - `get_all_marks_summary()` - vrátí agregovaný souhrn napříč všemi předměty
+- `count_new()` - počet nových známek podle serveru (endpoint `marks/count-new`)
+- `what_if(subject_id, new_marks)` - předvídač průměru s předpokládanými známkami
