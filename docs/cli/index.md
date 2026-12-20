@@ -8,13 +8,13 @@ Nápověda se vyvolá příkazem `bakalari -h`, nápověda k příkazu napříkl
 ```text
 usage: bakalari [-h] [-N | -F jméno heslo | -Ff SOUBOR | -C]
                 [-cf soubor s tokeny] [-a] [--auto_cache soubor s tokeny]
-                [-r--recursive] [-nr] [-t Město] [-s ŠKOLA] [-sf SOUBOR.json]
+                [-r] [-nr] [-t Město] [-s ŠKOLA] [-sf SOUBOR.json]
                 [-v]
                 {schools,komens,marks,request,timetable,absence,events,homeworks} ...
 
 options:
   -h, --help            show this help message and exit
-  -r--recursive         Povolí rekurzivní (podřetězcové) vyhledávání (výchozí).
+  -r, --recursive       Povolí rekurzivní (podřetězcové) vyhledávání (výchozí).
   -nr, --no-recursive   Zakáže rekurzivní vyhledávání (použije se pouze prefix).
   -t, --town Město      Omezí stahování a dotazy pouze na jedno město
   -s, --school ŠKOLA    Název školy nebo část názvu školy
