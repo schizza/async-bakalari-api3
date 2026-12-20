@@ -39,5 +39,12 @@ Features that are stable and working:
   - count of homeworks still to be done, as reported by the server
   - download attachments
 
+- fetching absence
+  - per day counters and per subject percentages
+
+- fetching school events (akce)
+  - all, my or public events, optionally from a given date
+  - lookup by day, date range, type and upcoming events
+
 
 Any suggestions are welcomed.
