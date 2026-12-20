@@ -2,74 +2,106 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://async-bakalari-api.schizza.cz/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://async-bakalari-api.schizza.cz/podrobna_instalace/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://async-bakalari-api.schizza.cz/absence/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://async-bakalari-api.schizza.cz/bakalari/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://async-bakalari-api.schizza.cz/bakalari/credentials/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://async-bakalari-api.schizza.cz/bakalari/first_login/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://async-bakalari-api.schizza.cz/bakalari/schools/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://async-bakalari-api.schizza.cz/bakalari/seznam_skol/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://async-bakalari-api.schizza.cz/cli/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://async-bakalari-api.schizza.cz/cli/absence/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://async-bakalari-api.schizza.cz/cli/events/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://async-bakalari-api.schizza.cz/cli/homeworks/</loc>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://async-bakalari-api.schizza.cz/cli/komens/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://async-bakalari-api.schizza.cz/cli/marks/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://async-bakalari-api.schizza.cz/cli/request/</loc>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://async-bakalari-api.schizza.cz/cli/seznam_skol/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://async-bakalari-api.schizza.cz/cli/timetable/</loc>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://async-bakalari-api.schizza.cz/cli/tokeny/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://async-bakalari-api.schizza.cz/events/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://async-bakalari-api.schizza.cz/homeworks/</loc>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://async-bakalari-api.schizza.cz/komens/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://async-bakalari-api.schizza.cz/komens/cteni_zprav/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://async-bakalari-api.schizza.cz/komens/stazeni_prilohy/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://async-bakalari-api.schizza.cz/marks/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://async-bakalari-api.schizza.cz/marks/api/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://async-bakalari-api.schizza.cz/timetable/</loc>
-         <lastmod>2026-12-01</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
 </urlset>

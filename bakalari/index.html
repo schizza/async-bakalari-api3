@@ -21,11 +21,11 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
-        <title>modul Bakalari - async Bakalari API v3</title>
+        <title>Modul Bakalari - async Bakalari API v3</title>
       
     
     
@@ -51,7 +51,7 @@
       
     
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -112,7 +112,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              modul Bakalari
+              Modul Bakalari
             
           </span>
         </div>
@@ -321,11 +321,51 @@
     
     
       <li class="md-tabs__item">
+        <a href="../homeworks/" class="md-tabs__link">
+          
+  
+  
+  Homeworks
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
         <a href="../absence/" class="md-tabs__link">
           
   
   
   Absence
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../events/" class="md-tabs__link">
+          
+  
+  
+  Events
 
         </a>
       </li>
@@ -603,7 +643,7 @@
   <span class="md-ellipsis">
     
   
-    modul Bakalari
+    Modul Bakalari
   
 
     
@@ -621,7 +661,7 @@
   <span class="md-ellipsis">
     
   
-    modul Bakalari
+    Modul Bakalari
   
 
     
@@ -647,55 +687,44 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#autorizovane-pozadavky-send_auth_request" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Autorizované požadavky (send_auth_request)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#neautorizovane-pozadavky-send_unauth_request" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Neautorizované požadavky (send_unauth_request)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#seznam-skol-schools_list" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Seznam škol (schools_list)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#trida-bakalari" class="md-nav__link">
     <span class="md-ellipsis">
       
-        třída Bakalari
+        Třída Bakalari
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="třída Bakalari">
+    <nav class="md-nav" aria-label="Třída Bakalari">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#inicializace-tridy" class="md-nav__link">
+  <a href="#inicializace" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Inicializace třídy
+        Inicializace
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#context-manager-a-zavreni-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context manager a zavření session
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vlastnosti" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vlastnosti
       
     </span>
   </a>
@@ -704,6 +733,50 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autorizovane-pozadavky" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Autorizované požadavky
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#neautorizovane-pozadavky" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neautorizované požadavky
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prihlaseni-a-tokeny" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Přihlášení a tokeny
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seznam-skol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seznam škol
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1218,7 +1291,7 @@
   <span class="md-ellipsis">
     
   
-    Absence
+    Homeworks
   
 
     
@@ -1231,6 +1304,95 @@
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Homeworks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../homeworks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modul Homeworks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Absence
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1297,10 +1459,99 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Events
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modul Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
             
   
   
@@ -1318,8 +1569,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1343,7 +1594,7 @@
   <span class="md-ellipsis">
     
   
-    CLI (Command Line Interface)
+    CLI (příkazová řádka)
   
 
     
@@ -1441,6 +1692,174 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/marks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Známky
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/timetable/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rozvrh
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/homeworks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Úkoly
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/absence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Absence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Akce
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vlastní požadavek
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1468,215 +1887,195 @@
   
 
 
-<h1 id="modul-bakalari">modul Bakalari<a class="headerlink" href="#modul-bakalari" title="Permanent link">&para;</a></h1>
-<h3 id="autorizovane-pozadavky-send_auth_request">Autorizované požadavky (send_auth_request)<a class="headerlink" href="#autorizovane-pozadavky-send_auth_request" title="Permanent link">&para;</a></h3>
-<div class="language-py highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">send_auth_request</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request_endpoint</span><span class="p">:</span> <span class="n">EndPoint</span><span class="p">,</span> <span class="n">extend</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-</span></code></pre></div>
-<ul>
-<li>Parametry:</li>
-<li><code>request_endpoint (EndPoint)</code>: cílový endpoint. HTTP metoda se odvozuje z definice endpointu (<code>get</code>/<code>post</code>).</li>
-<li><code>extend (str | None)</code>: volitelný přílepek na konec URL (např. <code>"/{id}"</code> pro stažení přílohy).</li>
-<li>
-<p><code>**kwargs</code>: volitelné argumenty pro HTTP požadavek (např. <code>params=...</code>, <code>data=...</code>, <code>json=...</code>).</p>
-</li>
-<li>
-<p>Chování:</p>
-</li>
-<li>Provede autorizovaný požadavek s využitím <code>access_token</code>. Pokud je token neplatný/expiruje, proběhne automatický refresh přes <code>refresh_access_token()</code> a požadavek se zopakuje (1 pokus).</li>
-<li>Hlavička <code>Authorization: Bearer &lt;access_token&gt;</code> je nastavena automaticky.</li>
-<li>
-<p>Návratová hodnota je surová odpověď serveru:</p>
-<ul>
-<li>běžně JSON (dict/list),</li>
-<li>pro binární soubory (např. příloha v Komens) dvojice <code>[filename, filedata]</code>.</li>
-</ul>
-</li>
-<li>
-<p>Výjimky:</p>
-</li>
-<li><code>Ex.TokenMissing</code> (chybí přístupové tokeny),</li>
-<li><code>Ex.AccessTokenExpired</code>, <code>Ex.InvalidToken</code> (neplatný/expirující přístupový token),</li>
-<li><code>Ex.RefreshTokenExpired</code> (není možné obnovit token),</li>
-<li><code>Ex.BadRequestException</code> (ostatní chyby HTTP, 4xx/5xx),</li>
-<li>
-<p>případně specifické chyby dle <code>error_uri</code> vrácené serverem.</p>
-</li>
-<li>
-<p>Poznámka:</p>
-</li>
-<li>Pokud endpoint není absolutní URL, je složen ze <code>server</code> + <code>endpoint</code>. Metoda využívá vnitřní klient s jednotným logováním a měřením latencí.</li>
-</ul>
-<hr />
-<h3 id="neautorizovane-pozadavky-send_unauth_request">Neautorizované požadavky (send_unauth_request)<a class="headerlink" href="#neautorizovane-pozadavky-send_unauth_request" title="Permanent link">&para;</a></h3>
-<div class="language-py highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">send_unauth_request</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">:</span> <span class="n">EndPoint</span><span class="p">,</span> <span class="n">headers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-</span></code></pre></div>
-<ul>
-<li>Parametry:</li>
-<li><code>request (EndPoint)</code>: cílový endpoint.</li>
-<li><code>headers (dict[str, str] | None)</code>: volitelné HTTP hlavičky; pokud nejsou zadány, použije se prázdný slovník.</li>
-<li>
-<p><code>**kwargs</code>: volitelné argumenty pro HTTP požadavek (např. <code>params=...</code>, <code>data=...</code>, <code>json=...</code>).</p>
-</li>
-<li>
-<p>Chování:</p>
-</li>
-<li>Metoda zvolí HTTP metodu podle endpointu (<code>get</code> → GET, jinak POST).</li>
-<li>Pro neautorizované volání (např. přihlášení nebo veřejné služby) – nepřidává hlavičku <code>Authorization</code>.</li>
-<li>
-<p>Návratová hodnota je surová odpověď serveru (typicky JSON). Pro binární odpovědi vrací <code>[filename, filedata]</code>.</p>
-</li>
-<li>
-<p>Výjimky:</p>
-</li>
-<li><code>Ex.InvalidLogin</code> (při špatných přihlašovacích údajích v loginu),</li>
-<li>
-<p><code>Ex.BadRequestException</code> (ostatní chyby HTTP, 4xx/5xx).</p>
-</li>
-<li>
-<p>Příklady:</p>
-</li>
-<li>Přihlášení (form-url-encoded tělo a bez tokenu) nebo volání veřejných endpointů Bakalářů.</li>
-</ul>
-<hr />
-<h3 id="seznam-skol-schools_list">Seznam škol (schools_list)<a class="headerlink" href="#seznam-skol-schools_list" title="Permanent link">&para;</a></h3>
-<div class="language-py highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">schools_list</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">town</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">recursive</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Schools</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-</span></code></pre></div>
-<ul>
-<li>Parametry:</li>
-<li><code>town (str | None)</code>: volitelný filtr na název města.</li>
-<li>
-<p><code>recursive (bool)</code>: způsob filtrování podle <code>town</code>:</p>
-<ul>
-<li><code>True</code> (výchozí): vybere města obsahující řetězec <code>town</code> kdekoliv v názvu,</li>
-<li><code>False</code>: vybere pouze města, jejichž název začíná na <code>town</code>.</li>
-</ul>
-</li>
-<li>
-<p>Chování:</p>
-</li>
-<li>Nejprve stáhne seznam měst z veřejného endpointu Bakalářů:<ul>
-<li><code>https://sluzby.bakalari.cz/api/v1/municipality</code></li>
-</ul>
-</li>
-<li>Pro každé (filtrované) město stáhne seznam škol a sestaví objekt <code>Schools</code>.</li>
-<li>Počet souběžných dotazů na města je omezen parametrem <code>school_concurrency</code> nastaveným v konstruktoru <code>Bakalari</code> (výchozí 10).</li>
-<li>Při úspěchu:<ul>
-<li>vrací instanci <code>Schools</code>,</li>
-<li>zároveň uloží výsledek do <code>self.schools</code> (vedlejší efekt).</li>
-</ul>
-</li>
-<li>
-<p>Při chybě vrací <code>None</code>.</p>
-</li>
-<li>
-<p>Poznámky:</p>
-</li>
-<li>Větší rozsah může znamenat stovky až tisíce požadavků (podle počtu měst); zvažte filtr <code>town</code> nebo kešování.</li>
-<li>
-<p>Objekt <code>Schools</code> lze uložit/načíst ze souboru (viz <a href="schools/">třída Schools</a>):</p>
-<ul>
-<li><code>await schools.save_to_file("schools.json")</code></li>
-<li><code>await Schools().load_from_file("schools.json")</code></li>
-</ul>
-</li>
-<li>
-<p>Příklady:
-  <div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1"> 1</a></span>
-<span class="normal"><a href="#__codelineno-3-2"> 2</a></span>
-<span class="normal"><a href="#__codelineno-3-3"> 3</a></span>
-<span class="normal"><a href="#__codelineno-3-4"> 4</a></span>
-<span class="normal"><a href="#__codelineno-3-5"> 5</a></span>
-<span class="normal"><a href="#__codelineno-3-6"> 6</a></span>
-<span class="normal"><a href="#__codelineno-3-7"> 7</a></span>
-<span class="normal"><a href="#__codelineno-3-8"> 8</a></span>
-<span class="normal"><a href="#__codelineno-3-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-3-10">10</a></span>
-<span class="normal"><a href="#__codelineno-3-11">11</a></span>
-<span class="normal"><a href="#__codelineno-3-12">12</a></span>
-<span class="normal"><a href="#__codelineno-3-13">13</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">async_bakalari_api</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bakalari</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2"></a>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="n">bakalari</span> <span class="o">=</span> <span class="n">Bakalari</span><span class="p">()</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4"></a><span class="c1"># všechny školy (doporučeno ukládat do souboru)</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5"></a><span class="n">schools</span> <span class="o">=</span> <span class="k">await</span> <span class="n">bakalari</span><span class="o">.</span><span class="n">schools_list</span><span class="p">()</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6"></a><span class="k">if</span> <span class="n">schools</span><span class="p">:</span>
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7"></a>    <span class="k">await</span> <span class="n">schools</span><span class="o">.</span><span class="n">save_to_file</span><span class="p">(</span><span class="s2">"schools.json"</span><span class="p">)</span>
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8"></a>
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9"></a><span class="c1"># pouze města začínající na 'Praha'</span>
-</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10"></a><span class="n">schools</span> <span class="o">=</span> <span class="k">await</span> <span class="n">bakalari</span><span class="o">.</span><span class="n">schools_list</span><span class="p">(</span><span class="n">town</span><span class="o">=</span><span class="s2">"Praha"</span><span class="p">,</span> <span class="n">recursive</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11"></a>
-</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12"></a><span class="c1"># substring vyhledávání měst</span>
-</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13"></a><span class="n">schools</span> <span class="o">=</span> <span class="k">await</span> <span class="n">bakalari</span><span class="o">.</span><span class="n">schools_list</span><span class="p">(</span><span class="n">town</span><span class="o">=</span><span class="s2">"Brno"</span><span class="p">)</span>  <span class="c1"># např. 'Brno' kdekoliv v názvu města</span>
-</span></code></pre></div></td></tr></table></div></p>
-</li>
-</ul>
-<p>Základní modul <code>Bakalari</code> se stará o komunikaci endpointů se serverem školy.
-Udržuje <code>Credentials</code>, provádí první přihlášení a umožňuje stáhnout <a href="seznam_skol/">platný seznam škol</a>, ke kterým se lze připojit.</p>
-<h2 id="trida-bakalari">třída Bakalari<a class="headerlink" href="#trida-bakalari" title="Permanent link">&para;</a></h2>
-<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">class Bakalari</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span>
-<span class="normal"><a href="#__codelineno-4-2">2</a></span>
-<span class="normal"><a href="#__codelineno-4-3">3</a></span>
-<span class="normal"><a href="#__codelineno-4-4">4</a></span>
-<span class="normal"><a href="#__codelineno-4-5">5</a></span>
-<span class="normal"><a href="#__codelineno-4-6">6</a></span>
-<span class="normal"><a href="#__codelineno-4-7">7</a></span>
-<span class="normal"><a href="#__codelineno-4-8">8</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Bakalari</span> <span class="p">(</span><span class="bp">self</span><span class="p">,</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2"></a>    <span class="n">server</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3"></a>    <span class="n">credentials</span><span class="p">:</span> <span class="n">Credentials</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4"></a>    <span class="n">auto_cache_credentials</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5"></a>    <span class="n">cache_filename</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6"></a>    <span class="n">session</span><span class="p">:</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">ClientSession</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7"></a>    <span class="n">school_concurrency</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8"></a><span class="p">):</span>
+<h1 id="modul-bakalari">Modul Bakalari<a class="headerlink" href="#modul-bakalari" title="Permanent link">&para;</a></h1>
+<p>Základní třída <code>Bakalari</code> se stará o komunikaci se serverem školy.
+Drží <a href="credentials/"><code>Credentials</code></a>, provádí <a href="first_login/">první přihlášení</a>, obnovuje tokeny a umí stáhnout <a href="seznam_skol/">seznam škol</a>, ke kterým se lze připojit.
+Všechny ostatní moduly (Komens, Marks, Timetable, Homeworks, Absence, Events) dostávají její instanci v konstruktoru.</p>
+<h2 id="trida-bakalari">Třída Bakalari<a class="headerlink" href="#trida-bakalari" title="Permanent link">&para;</a></h2>
+<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">class Bakalari</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
+<span class="normal"><a href="#__codelineno-0-2">2</a></span>
+<span class="normal"><a href="#__codelineno-0-3">3</a></span>
+<span class="normal"><a href="#__codelineno-0-4">4</a></span>
+<span class="normal"><a href="#__codelineno-0-5">5</a></span>
+<span class="normal"><a href="#__codelineno-0-6">6</a></span>
+<span class="normal"><a href="#__codelineno-0-7">7</a></span>
+<span class="normal"><a href="#__codelineno-0-8">8</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Bakalari</span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2"></a>    <span class="n">server</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3"></a>    <span class="n">credentials</span><span class="p">:</span> <span class="n">Credentials</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4"></a>    <span class="n">auto_cache_credentials</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5"></a>    <span class="n">cache_filename</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6"></a>    <span class="n">session</span><span class="p">:</span> <span class="n">aiohttp</span><span class="o">.</span><span class="n">ClientSession</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7"></a>    <span class="n">school_concurrency</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8"></a><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
 <div class="admonition notice">
-<p class="admonition-title">Jako argumenty třída přijímá:</p>
+<p class="admonition-title">Argumenty</p>
 <ul>
-<li>server (str | None): adresa serveru školy, se kterou chceme komunikovat</li>
-<li>credentials (Credentials | None): volitelné předání hotových přihlašovacích údajů; pokud nejsou předány, vytvoří se prázdné <code>Credentials</code></li>
-<li>auto_cache_credentials (bool, optional): umožňuje automatické ukládání <code>access_tokenu</code> a <code>refresh_tokenu</code> do souboru a jejich možné opětovné použití při dalším běhu programu</li>
-<li>cache_filename (str | None, optional): pokud je nastaveno automatické ukládání tokenů, pak je nutné zadat i jméno souboru, kam se mají tokeny ukládat</li>
-<li>session (aiohttp.ClientSession | None, optional): volitelně lze předat existující HTTP session; pokud není zadána, klient si spravuje vlastní</li>
-<li>school_concurrency (int, optional): maximální počet souběžných dotazů na města při sestavování seznamu škol; výchozí hodnota je 10</li>
+<li><code>server</code>: adresa serveru školy, se kterou chceme komunikovat</li>
+<li><code>credentials</code>: volitelné předání hotových přihlašovacích údajů, jinak se vytvoří prázdné <code>Credentials</code></li>
+<li><code>auto_cache_credentials</code>: zapne automatické ukládání <code>access_token</code> a <code>refresh_token</code> do souboru a jejich načtení při dalším běhu</li>
+<li><code>cache_filename</code>: název souboru pro ukládání tokenů, povinný při zapnutém <code>auto_cache_credentials</code></li>
+<li><code>session</code>: volitelná existující <code>aiohttp.ClientSession</code>, jinak si klient spravuje vlastní</li>
+<li><code>school_concurrency</code>: maximální počet souběžných dotazů na města při sestavování seznamu škol</li>
 </ul>
 </div>
 <div class="admonition danger">
-<p class="admonition-title">Exception</p>
-<p>třída vrací chybu <code>Ex.CacheError</code>, pokud je povoleno automatické ukládání <code>Credentials</code> a není vyplněné <code>cache_filename</code></p>
+<p class="admonition-title">Výjimka</p>
+<p>Konstruktor vyvolá <code>Ex.CacheError</code>, pokud je zapnuté <code>auto_cache_credentials</code> a chybí <code>cache_filename</code>.</p>
 </div>
 <div class="admonition note">
-<p class="admonition-title">Credentials jsou read-only a chování auto-cache</p>
-<p>Vlastnost <code>Bakalari.credentials</code> je pouze pro čtení. Přímé přiřazení není možné (vyvolá <code>AttributeError</code>). Pro získání/obnovu tokenů použijte metody jako <code>first_login(...)</code> nebo automatické obnovení při autorizovaných požadavcích.</p>
-<p>Pokud je zapnuto <code>auto_cache_credentials=True</code> a je nastaveno <code>cache_filename</code>, klient se při inicializaci pokusí <code>Credentials</code> automaticky načíst ze souboru a po každém obnovení tokenů je do něj také ukládá.</p>
+<p class="admonition-title">Credentials jsou jen pro čtení</p>
+<p>Vlastnost <code>Bakalari.credentials</code> nelze přiřadit přímo (vyvolá <code>AttributeError</code>).
+Tokeny se mění metodami <code>first_login()</code>, <code>refresh_access_token()</code> a <code>load_credentials()</code>.
+Se zapnutým <code>auto_cache_credentials</code> se <code>Credentials</code> při inicializaci načtou ze souboru a po každé obnově tokenů se do něj uloží.</p>
 </div>
-<h3 id="inicializace-tridy">Inicializace třídy<a class="headerlink" href="#inicializace-tridy" title="Permanent link">&para;</a></h3>
-<p>Třídu lze inicializovat bez zadání parametrů jako je <code>server</code>, nicméně, pak lze stahovat jen seznam škol, popřípadě zadávat neautorizované dotazy přímo na server <code>bakalari.cz</code></p>
+<h3 id="inicializace">Inicializace<a class="headerlink" href="#inicializace" title="Permanent link">&para;</a></h3>
+<p>Bez <code>server</code> lze jen stahovat seznam škol nebo posílat neautorizované požadavky.</p>
 <div class="admonition example">
 <p class="admonition-title">Inicializace třídy Bakalari</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">s kešováním</label><label for="__tabbed_1_2">bez kešování</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">s ukládáním tokenů</label><label for="__tabbed_1_2">bez ukládání</label><label for="__tabbed_1_3">s hotovými Credentials</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span>
-<span class="normal"><a href="#__codelineno-5-2">2</a></span>
-<span class="normal"><a href="#__codelineno-5-3">3</a></span>
-<span class="normal"><a href="#__codelineno-5-4">4</a></span>
-<span class="normal"><a href="#__codelineno-5-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">async_bakalari_api</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bakalari</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2"></a>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="n">bakalari</span> <span class="o">=</span> <span class="n">Bakalari</span><span class="p">(</span><span class="s2">"http://server_skoly.cz"</span><span class="p">,</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4"></a>    <span class="n">auto_cache_credentials</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5"></a>    <span class="n">cache_filename</span><span class="o">=</span><span class="s2">"credentials_cache.json"</span><span class="p">)</span>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
+<span class="normal"><a href="#__codelineno-1-2">2</a></span>
+<span class="normal"><a href="#__codelineno-1-3">3</a></span>
+<span class="normal"><a href="#__codelineno-1-4">4</a></span>
+<span class="normal"><a href="#__codelineno-1-5">5</a></span>
+<span class="normal"><a href="#__codelineno-1-6">6</a></span>
+<span class="normal"><a href="#__codelineno-1-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">async_bakalari_api</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bakalari</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="n">bakalari</span> <span class="o">=</span> <span class="n">Bakalari</span><span class="p">(</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4"></a>    <span class="s2">"https://server_skoly"</span><span class="p">,</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5"></a>    <span class="n">auto_cache_credentials</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6"></a>    <span class="n">cache_filename</span><span class="o">=</span><span class="s2">"credentials.json"</span><span class="p">,</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7"></a><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span>
-<span class="normal"><a href="#__codelineno-6-2">2</a></span>
-<span class="normal"><a href="#__codelineno-6-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">async_bakalari_api</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bakalari</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2"></a>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3"></a><span class="n">bakalari</span> <span class="o">=</span> <span class="n">Bakalari</span><span class="p">(</span><span class="s2">"http://server_skoly.cz"</span><span class="p">)</span>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
+<span class="normal"><a href="#__codelineno-2-2">2</a></span>
+<span class="normal"><a href="#__codelineno-2-3">3</a></span>
+<span class="normal"><a href="#__codelineno-2-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">async_bakalari_api</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bakalari</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="n">bakalari</span> <span class="o">=</span> <span class="n">Bakalari</span><span class="p">(</span><span class="s2">"https://server_skoly"</span><span class="p">)</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4"></a><span class="n">bakalari</span><span class="o">.</span><span class="n">load_credentials</span><span class="p">(</span><span class="s2">"credentials.json"</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span>
+<span class="normal"><a href="#__codelineno-3-2">2</a></span>
+<span class="normal"><a href="#__codelineno-3-3">3</a></span>
+<span class="normal"><a href="#__codelineno-3-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">async_bakalari_api</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bakalari</span><span class="p">,</span> <span class="n">Credentials</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="n">creds</span> <span class="o">=</span> <span class="n">Credentials</span><span class="p">(</span><span class="n">access_token</span><span class="o">=</span><span class="s2">"..."</span><span class="p">,</span> <span class="n">refresh_token</span><span class="o">=</span><span class="s2">"..."</span><span class="p">,</span> <span class="n">user_id</span><span class="o">=</span><span class="s2">"..."</span><span class="p">,</span> <span class="n">username</span><span class="o">=</span><span class="s2">"..."</span><span class="p">)</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4"></a><span class="n">bakalari</span> <span class="o">=</span> <span class="n">Bakalari</span><span class="p">(</span><span class="s2">"https://server_skoly"</span><span class="p">,</span> <span class="n">credentials</span><span class="o">=</span><span class="n">creds</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
 </div>
 </div>
 </div>
 </div>
+<h3 id="context-manager-a-zavreni-session">Context manager a zavření session<a class="headerlink" href="#context-manager-a-zavreni-session" title="Permanent link">&para;</a></h3>
+<p><code>Bakalari</code> je asynchronní context manager.
+Při vstupu otevře HTTP session a při výstupu ji zavře.</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span>
+<span class="normal"><a href="#__codelineno-4-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="k">async</span> <span class="k">with</span> <span class="n">Bakalari</span><span class="p">(</span><span class="s2">"https://server_skoly"</span><span class="p">)</span> <span class="k">as</span> <span class="n">bakalari</span><span class="p">:</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2"></a>    <span class="o">...</span>
+</span></code></pre></div></td></tr></table></div>
+<p>Pokud context manager nepoužijete, zavolejte na konci <code>await bakalari.close()</code>.</p>
+<h3 id="vlastnosti">Vlastnosti<a class="headerlink" href="#vlastnosti" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Vlastnost</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>server</code></td>
+<td>adresa serveru školy</td>
+</tr>
+<tr>
+<td><code>credentials</code></td>
+<td>aktuální <a href="credentials/"><code>Credentials</code></a>, jen pro čtení</td>
+</tr>
+<tr>
+<td><code>auto_cache_credentials</code></td>
+<td>zda je zapnuté ukládání tokenů</td>
+</tr>
+<tr>
+<td><code>cache_filename</code></td>
+<td>soubor pro ukládání tokenů</td>
+</tr>
+<tr>
+<td><code>schools</code></td>
+<td>poslední stažený <a href="schools/">seznam škol</a></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="autorizovane-pozadavky">Autorizované požadavky<a class="headerlink" href="#autorizovane-pozadavky" title="Permanent link">&para;</a></h2>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">send_auth_request</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request_endpoint</span><span class="p">:</span> <span class="n">EndPoint</span><span class="p">,</span> <span class="n">extend</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span>
+</span></code></pre></div>
+<ul>
+<li><code>request_endpoint</code>: cílový endpoint z <code>async_bakalari_api.const.EndPoint</code>, HTTP metoda se odvozuje z jeho definice (<code>get</code>, <code>post</code>, <code>put</code>).</li>
+<li><code>extend</code>: volitelný přílepek na konec URL, například <code>"/{id}"</code> pro stažení přílohy.</li>
+<li><code>**kwargs</code>: argumenty pro HTTP požadavek (<code>params=...</code>, <code>data=...</code>, <code>json=...</code>).</li>
+</ul>
+<p>Chování:</p>
+<ul>
+<li>Hlavička <code>Authorization: Bearer &lt;access_token&gt;</code> se nastaví automaticky.</li>
+<li>Při neplatném nebo expirovaném access tokenu proběhne obnova přes <code>refresh_access_token()</code> a požadavek se jednou zopakuje.</li>
+<li>Návratová hodnota je surová odpověď serveru, běžně JSON (<code>dict</code> nebo <code>list</code>), u binárních souborů dvojice <code>(filename, filedata)</code>.</li>
+</ul>
+<p>Výjimky: <code>Ex.TokenMissing</code>, <code>Ex.AccessTokenExpired</code>, <code>Ex.InvalidToken</code>, <code>Ex.RefreshTokenExpired</code>, <code>Ex.BadRequestException</code>.</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Volání endpointu, který knihovna zatím nemá v modulu</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span>
+<span class="normal"><a href="#__codelineno-6-2">2</a></span>
+<span class="normal"><a href="#__codelineno-6-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">async_bakalari_api.const</span><span class="w"> </span><span class="kn">import</span> <span class="n">EndPoint</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2"></a>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3"></a><span class="n">data</span> <span class="o">=</span> <span class="k">await</span> <span class="n">bakalari</span><span class="o">.</span><span class="n">send_auth_request</span><span class="p">(</span><span class="n">EndPoint</span><span class="o">.</span><span class="n">MARKS</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+<h2 id="neautorizovane-pozadavky">Neautorizované požadavky<a class="headerlink" href="#neautorizovane-pozadavky" title="Permanent link">&para;</a></h2>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">send_unauth_request</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">:</span> <span class="n">EndPoint</span><span class="p">,</span> <span class="n">headers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span>
+</span></code></pre></div>
+<ul>
+<li>Nepřidává hlavičku <code>Authorization</code>.</li>
+<li>Používá se pro přihlášení a veřejné služby Bakalářů.</li>
+<li>Výjimky: <code>Ex.InvalidLogin</code> při špatných přihlašovacích údajích, <code>Ex.BadRequestException</code> u ostatních chyb HTTP.</li>
+</ul>
+<h2 id="prihlaseni-a-tokeny">Přihlášení a tokeny<a class="headerlink" href="#prihlaseni-a-tokeny" title="Permanent link">&para;</a></h2>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">first_login</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">username</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">password</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Credentials</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">refresh_access_token</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Credentials</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">save_credentials</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">filename</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">load_credentials</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">filename</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Credentials</span> <span class="o">|</span> <span class="nb">bool</span>
+</span></code></pre></div>
+<p>Podrobnosti jsou na stránkách <a href="first_login/">první přihlášení</a> a <a href="credentials/">Credentials</a>.</p>
+<h2 id="seznam-skol">Seznam škol<a class="headerlink" href="#seznam-skol" title="Permanent link">&para;</a></h2>
+<div class="language-py highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">schools_list</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">town</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">recursive</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Schools</span> <span class="o">|</span> <span class="kc">None</span>
+</span></code></pre></div>
+<ul>
+<li><code>town</code>: volitelný filtr na název města.</li>
+<li><code>recursive</code>: <code>True</code> vybere města, která řetězec <code>town</code> obsahují kdekoliv v názvu, <code>False</code> jen města, která na něj začínají.</li>
+<li>Při úspěchu vrací <code>Schools</code> a zároveň ho uloží do <code>bakalari.schools</code>, při chybě vrací <code>None</code>.</li>
+</ul>
+<p>Seznam je dlouhý (tisíce škol ve více než tisíci městech), proto ho omezte na město a výsledek si uložte.
+Podrobnosti jsou na stránce <a href="seznam_skol/">seznam škol</a> a <a href="schools/">třída Schools</a>.</p>
+<div class="language-py highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1">1</a></span>
+<span class="normal"><a href="#__codelineno-10-2">2</a></span>
+<span class="normal"><a href="#__codelineno-10-3">3</a></span>
+<span class="normal"><a href="#__codelineno-10-4">4</a></span>
+<span class="normal"><a href="#__codelineno-10-5">5</a></span>
+<span class="normal"><a href="#__codelineno-10-6">6</a></span>
+<span class="normal"><a href="#__codelineno-10-7">7</a></span>
+<span class="normal"><a href="#__codelineno-10-8">8</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">async_bakalari_api</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bakalari</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2"></a>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3"></a><span class="n">bakalari</span> <span class="o">=</span> <span class="n">Bakalari</span><span class="p">()</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4"></a>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5"></a><span class="n">schools</span> <span class="o">=</span> <span class="k">await</span> <span class="n">bakalari</span><span class="o">.</span><span class="n">schools_list</span><span class="p">(</span><span class="n">town</span><span class="o">=</span><span class="s2">"Praha"</span><span class="p">,</span> <span class="n">recursive</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>   <span class="c1"># města začínající na Praha</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6"></a><span class="n">schools</span> <span class="o">=</span> <span class="k">await</span> <span class="n">bakalari</span><span class="o">.</span><span class="n">schools_list</span><span class="p">(</span><span class="n">town</span><span class="o">=</span><span class="s2">"Brno"</span><span class="p">)</span>                     <span class="c1"># Brno kdekoliv v názvu města</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7"></a><span class="k">if</span> <span class="n">schools</span><span class="p">:</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8"></a>    <span class="k">await</span> <span class="n">schools</span><span class="o">.</span><span class="n">save_to_file</span><span class="p">(</span><span class="s2">"skoly.json"</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
 
 
 
@@ -1699,7 +2098,7 @@ Udržuje <code>Credentials</code>, provádí první přihlášení a umožňuje 
     <span class="md-icon" title="Poslední aktualizace">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="22. listopadu 2025 18:27:22 UTC">22. listopadu 2025</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="20. prosince 2026 12:36:23 UTC">20. prosince 2026</span>
   </span>
 
     
@@ -1724,7 +2123,7 @@ Udržuje <code>Credentials</code>, provádí první přihlášení a umožňuje 
     </span>
     <nav>
       
-        <a href="mailto:opensource@schizza.cz">SchiZzA</a>, 
+        <a href="mailto:opensource@schizza.cz">Lukas Svoboda</a>, 
         <a href="mailto:lukyn@lukyns.com">schizza</a>
     </nav>
   </span>
