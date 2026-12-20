@@ -53,6 +53,12 @@ Pokud vám ušetřila čas nebo nervy, můžete mi poslat pár šušňů na kafe
 | `Homeworks` | domácí úkoly v zadaném období, nesplněné úkoly, označení úkolu jako hotový, počet úkolů k udělání, přílohy | `/api/3/homeworks/*` |
 | `Absence` | absence po dnech a po předmětech, součty za školní rok, procento zameškaných hodin proti hranici školy | `/api/3/absence/student` |
 | `Events` | akce školy (všechny, moje, veřejné), filtrování podle dne, období, typu a nadcházející akce | `/api/3/events`, `/api/3/events/my`, `/api/3/events/public` |
+| `Substitutions` | změny v rozvrhu na 14 dní (suplování, odpadlé a přidané hodiny) jako plochý seznam | `/api/3/substitutions` |
+| `User` | informace o uživateli a povolených modulech a právech, přítomnost žáka ve škole, jednorázový token pro přihlášení do webu, moduly webu | `/api/3/user`, `/api/3/user/student-at-school`, `/api/3/logintoken`, `/api/3/webmodule` |
+| `Subjects` | předměty s kontakty na učitele, probraná témata v předmětu | `/api/3/subjects`, `/api/3/subjects/themes/{id}` |
+| `Measures` | výchovná opatření (pochvaly a důtky) za celé studium | `/api/3/marks/measures` |
+| `FinalMarks` | vysvědčení za celé studium včetně průměrů a absence | `/api/3/marks/final` |
+| `Payments` | třídní fond: zůstatek, pohyby po měsících, platební údaje | `/api/3/payments/classfund/*` |
 | CLI `bakalari` | všechny moduly z příkazové řádky, uložení výstupů do JSON, vlastní požadavek na libovolný endpoint | |
 
 Všechny moduly jsou asynchronní a sdílejí jednu instanci `Bakalari`, která drží HTTP session i tokeny.
@@ -288,6 +294,63 @@ for event in mine.upcoming():
 
 Akce má jednu nebo více `times` (každá s `start`, `end` a `whole_day`), typ, třídy, učitele, místnosti a žáky.
 
+### Substitutions (změny v rozvrhu)
+
+```python
+report = await Substitutions(bakalari).fetch()  # 14 dní od pondělí tohoto týdne
+report = await Substitutions(bakalari).fetch(from_date=date.today())
+
+for change in report.changes.on_date(date.today()):
+    print(change.hours, change.change_type, change.description, change.is_cancelled)
+```
+
+Na rozdíl od rozvrhu je to plochý seznam změn, vhodný pro upozornění typu „zítra odpadá první hodina".
+
+### User (uživatel)
+
+```python
+user = User(bakalari)
+
+info = await user.fetch()
+info.full_name, info.user_type, info.school_class.abbrev if info.school_class else None
+info.has_module("Events"), info.has_right("Absence", "ShowAbsencePercentage")
+
+at_school = await user.student_at_school()  # modul Přístupový systém
+token = await user.login_token()  # jednorázový token pro web Bakalářů
+```
+
+Podle `enabled_modules` poznáte, které části API škola zpřístupňuje, dřív než na ně pošlete požadavek.
+
+### Subjects (předměty), Measures (výchovná opatření), FinalMarks (vysvědčení)
+
+```python
+subjects = await Subjects(bakalari).fetch()
+teacher = subjects.get_by_abbrev("M").teacher
+print(teacher.name, teacher.email, teacher.phones)
+themes = await Subjects(bakalari).fetch_themes(subjects[0].id)
+
+measures = await Measures(bakalari).fetch()
+for m in measures.praises():
+    print(m.date, m.type_label, m.text)
+
+terms = await FinalMarks(bakalari).fetch()
+print(terms.latest().format())
+```
+
+### Payments (třídní fond)
+
+```python
+payments = Payments(bakalari)
+
+summary = await payments.fetch_summary()  # zůstatek a útrata
+fund = await payments.fetch_classfund(sort="desc")
+for item in fund.expenses():
+    print(item.date, item.description, item.amount)
+info = await payments.fetch_payment_info()  # účet a symboly pro platbu
+```
+
+Modul funguje jen na školách, které mají zapnuté Platby.
+
 ## Příkazová řádka
 
 Po instalaci je dostupný příkaz `bakalari`.
@@ -307,6 +370,13 @@ bakalari -a homeworks -u              # nesplněné úkoly
 bakalari -a absence                   # souhrn absence
 bakalari -a events -u                 # nadcházející akce
 bakalari -a events --public --from 2026-09-01 -s akce.json
+bakalari -a substitutions             # změny v rozvrhu na 14 dní
+bakalari -a user                      # informace o uživateli a modulech
+bakalari -a user --at-school          # je žák ve škole?
+bakalari -a subjects                  # předměty s kontakty na učitele
+bakalari -a measures                  # pochvaly a důtky
+bakalari -a final -l                  # poslední vysvědčení
+bakalari -a payments --summary        # zůstatek třídního fondu
 
 # libovolný endpoint
 bakalari -a request /api/3/user
@@ -355,16 +425,12 @@ Chyby jsou ve jmenném prostoru `Ex`.
 
 ## Co ještě chybí
 
-Bakaláři API nabízí další endpointy, které knihovna zatím nepokrývá.
-Přehled je v [dokumentaci API](https://github.com/bakalari-api/bakalari-api-v3/tree/master/moduly), v plánu jsou především tyto:
+Z [dokumentace API](https://github.com/bakalari-api/bakalari-api-v3/tree/master/moduly) knihovna zatím nepokrývá:
 
-- `/api/3/user` s informacemi o uživateli a povolených modulech,
-- `/api/3/substitutions` se seznamem změn v rozvrhu,
-- `/api/3/user/student-at-school` (přítomnost žáka ve škole),
-- `/api/3/marks/measures` (pochvaly a důtky) a `/api/3/marks/final` (vysvědčení),
-- `/api/3/subjects` s kontakty na učitele,
-- `/api/3/payments/classfund` (třídní fond),
-- odesílání zpráv v Komens.
+- odesílání zpráv v Komens (`komens/message`, `komens/message-types`, koncepty),
+- předvídač průměru (`marks/what-if`),
+- pověřence GDPR (`gdpr/*`),
+- učitelskou třídní knihu (`classbook`, `lesson/*`), ke které rodič ani žák nemá práva.
 
 Návrhy a hlášení chyb vítám v [Issues](https://github.com/schizza/async-bakalari-api3/issues).
 
