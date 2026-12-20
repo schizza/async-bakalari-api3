@@ -19,6 +19,12 @@ Je základem integrace [bakalari-ha](https://github.com/schizza/bakalari-ha) pro
 | [Homeworks](homeworks/index.md) | domácí úkoly, nesplněné úkoly, označení jako hotový, počet úkolů k udělání, přílohy |
 | [Absence](absence/index.md) | absence po dnech a předmětech, součty, procento proti hranici školy |
 | [Events](events/index.md) | akce školy (všechny, moje, veřejné), filtry podle dne, období a typu |
+| [Substitutions](substitutions/index.md) | změny v rozvrhu na 14 dní jako plochý seznam |
+| [User](user/index.md) | informace o uživateli, povolené moduly a práva, přítomnost žáka ve škole, token pro web |
+| [Subjects](subjects/index.md) | předměty s kontakty na učitele, probraná témata |
+| [Measures](measures/index.md) | výchovná opatření (pochvaly a důtky) |
+| [FinalMarks](final_marks/index.md) | vysvědčení za celé studium |
+| [Payments](payments/index.md) | třídní fond: zůstatek, pohyby, platební údaje |
 | [CLI](cli/index.md) | všechny moduly z příkazové řádky, výstup do JSON, vlastní požadavek |
 
 Všechny moduly sdílejí jednu instanci `Bakalari`, která drží HTTP session i tokeny.
@@ -181,6 +187,5 @@ Pokud chcete data z Bakalářů na nástěnce v Home Assistantu, nemusíte nic p
 
 ## Co ještě chybí
 
-Bakaláři API nabízí [další endpointy](https://github.com/bakalari-api/bakalari-api-v3/tree/master/moduly), které knihovna zatím nepokrývá.
-V plánu jsou především informace o uživateli (`/api/3/user`), seznam změn v rozvrhu (`/api/3/substitutions`), přítomnost žáka ve škole, výchovná opatření, vysvědčení, předměty s kontakty na učitele a třídní fond.
+Z [dokumentace API](https://github.com/bakalari-api/bakalari-api-v3/tree/master/moduly) knihovna zatím nepokrývá odesílání zpráv v Komens, pověřence GDPR a učitelskou třídní knihu.
 Návrhy a hlášení chyb vítám v [Issues](https://github.com/schizza/async-bakalari-api3/issues).

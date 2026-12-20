@@ -8,6 +8,7 @@ Umí:
 - filtrovat známky podle data nebo rozsahu dat,
 - vracet známky seskupené podle předmětů nebo jako plochý seznam a snapshot,
 - podepsat známky za rodiče,
+- spočítat průměr „co kdyby" s předpokládanými známkami (předvídač),
 - formátovaný výstup a souhrn průměrů.
 
 Tento modul již provádí autorizované dotazy, takže je nutné již mít údaje o [tokenech](../bakalari/credentials.md), případně provést [první přihlášení](../bakalari/first_login.md).
@@ -76,6 +77,7 @@ Známky a předměty se ukládají do speciálních tříd, které modul použí
   - `points_text: str | None` - textová reprezentace bodů
   - `max_points: int | None` - maximální počet bodů
   - `confirmed: bool` - známka je podepsaná (`MarkConfirmationState == "Confirmed"`)
+  - `weight: int | None` - váha známky
 
 - `MarkOptionsBase`
   - `id: str`
@@ -269,6 +271,49 @@ new_ids, new_items = await marks.diff_ids(
 print("Nová ID:", new_ids)
 for m in new_items:
     print(m.id, m.date.date(), m.subject_abbr, m.mark_text)
+```
+
+## Předvídač (what_if)
+
+Endpoint `POST /api/3/marks/what-if` spočítá, jaký by byl průměr předmětu, kdyby žák dostal další známky.
+Knihovna pošle aktuální známky předmětu (proto nejprve `fetch_marks()`) a k nim předpokládané známky s `Id` null.
+
+``` py linenums="1"
+async def what_if(
+    self,
+    subject_id: str,
+    new_marks: Iterable[PredictedMark | tuple[str, int] | str],
+) -> WhatIfResult
+```
+
+- `new_marks`: `PredictedMark(mark_text, weight=1, max_points=0)`, dvojice `(známka, váha)` nebo jen text známky s váhou 1.
+- Vrací `WhatIfResult` s `average_text` (jak ho posílá server, např. `"2,59 "`), `average` (jako číslo), seznamem `marks` (stávající i předpovězené, `is_predicted`), `prediction_enabled` a `points_only`.
+- `ValueError` pro neznámý předmět nebo prázdný seznam známek.
+- Pokud má škola předvídač pro předmět vypnutý, server vrátí 403 a knihovna vyhodí `Ex.BadRequestException`.
+
+``` py linenums="1" title="Co udělá jednička z písemky s průměrem"
+from async_bakalari_api import Bakalari, Marks, PredictedMark
+
+bakalari = Bakalari("https://server_skoly")
+bakalari.load_credentials("credentials.json")
+
+marks = Marks(bakalari)
+await marks.fetch_marks()
+
+result = await marks.what_if("ID předmětu", [PredictedMark("1", weight=5), ("2", 3)])
+print(result.average_text, result.average)
+print(result.format())
+```
+
+Výstup `result.format()`:
+
+```text
+Matematika (M)
+  3   váha 5
+  2-  váha 3
+  1   váha 5  (předpověď)
+  2   váha 3  (předpověď)
+průměr: 2,13
 ```
 
 ## Souhrn (get_all_marks_summary)

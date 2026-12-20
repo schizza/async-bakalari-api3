@@ -10,7 +10,7 @@ usage: bakalari [-h] [-N | -F jméno heslo | -Ff SOUBOR | -C]
                 [-cf soubor s tokeny] [-a] [--auto_cache soubor s tokeny]
                 [-r] [-nr] [-t Město] [-s ŠKOLA] [-sf SOUBOR.json]
                 [-v]
-                {schools,komens,marks,request,timetable,absence,events,homeworks} ...
+                {schools,komens,marks,request,timetable,absence,events,user,substitutions,subjects,measures,final,payments,homeworks} ...
 
 options:
   -h, --help            show this help message and exit
@@ -45,6 +45,12 @@ Seznam příkazů:
     timetable           Rozvrh (timetable)
     absence             Absence (absence)
     events              Akce (události školy)
+    user                Informace o uživateli
+    substitutions       Změny v rozvrhu
+    subjects            Předměty a učitelé
+    measures            Výchovná opatření
+    final               Vysvědčení
+    payments            Třídní fond
     homeworks           Domácí úkoly
 ```
 
@@ -81,4 +87,10 @@ bakalari -a events -u
 | `homeworks` | domácí úkoly, označení jako hotové, přílohy | [Úkoly](homeworks.md) |
 | `absence` | souhrn absence a dny s absencí | [Absence](absence.md) |
 | `events` | akce školy | [Akce](events.md) |
+| `user` | informace o uživateli, přítomnost ve škole, token pro web | [Další příkazy](dalsi.md) |
+| `substitutions` | změny v rozvrhu na 14 dní | [Další příkazy](dalsi.md) |
+| `subjects` | předměty, kontakty na učitele, témata | [Další příkazy](dalsi.md) |
+| `measures` | pochvaly a důtky | [Další příkazy](dalsi.md) |
+| `final` | vysvědčení | [Další příkazy](dalsi.md) |
+| `payments` | třídní fond | [Další příkazy](dalsi.md) |
 | `request` | vlastní požadavek na libovolný endpoint | [Vlastní požadavek](request.md) |

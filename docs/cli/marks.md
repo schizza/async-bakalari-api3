@@ -1,12 +1,14 @@
 # Známky (marks)
 
 ```text
-usage: bakalari marks [-h] (-l | -s SOUBOR.json | --summary)
+usage: bakalari marks [-h] (-l | --what-if SUBJECT_ID | -s SOUBOR.json | --summary)
                       [--from YYYY-MM-DD] [--to YYYY-MM-DD]
                       [--subject SUBJECT_ID] [--subjects] [-n] [-u]
+                      [--mark ZNÁMKA[:VÁHA]]
 
 options:
   -l, --list            Vypíše známky (volitelně filtrování dle data/předmětu).
+  --what-if SUBJECT_ID  Předvídač: spočítá průměr předmětu se známkami z --mark.
   -s, --save SOUBOR.json
                         Uloží snapshot známek do souboru (JSON).
   --summary             Vypíše souhrn známek (průměry, počty).
@@ -16,9 +18,10 @@ options:
   --subjects            Vypíše seznam předmětů (ID, zkratka, název) pro filtrování.
   -n, --new             Pouze nové známky.
   -u, --unconfirmed     Pouze nepotvrzené známky.
+  --mark ZNÁMKA[:VÁHA]  Předpokládaná známka pro --what-if, lze opakovat.
 ```
 
-Jedna z voleb `-l`, `-s` nebo `--summary` je povinná.
+Jedna z voleb `-l`, `--what-if`, `-s` nebo `--summary` je povinná.
 
 === "Všechny známky"
     ```shell
@@ -49,6 +52,16 @@ Jedna z voleb `-l`, `-s` nebo `--summary` je povinná.
     ```shell
     bakalari -a marks -s znamky.json
     ```
+
+## Předvídač
+
+Spočítá průměr předmětu, kdyby žák dostal další známky.
+Známky se zadávají jako `ZNÁMKA` nebo `ZNÁMKA:VÁHA`, výchozí váha je 1.
+
+```shell
+bakalari -a marks -l --subjects                       # zjištění ID předmětu
+bakalari -a marks --what-if "ID předmětu" --mark 1:5 --mark 2
+```
 
 ## Filtr podle předmětu
 
