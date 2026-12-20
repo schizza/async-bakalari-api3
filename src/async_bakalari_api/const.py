@@ -105,6 +105,54 @@ class EndPoint(Enum):
         "endpoint": "/api/3/events/public",
         "method": "get",
     }
+    USER = {
+        "endpoint": "/api/3/user",
+        "method": "get",
+    }
+    USER_STUDENT_AT_SCHOOL = {
+        "endpoint": "/api/3/user/student-at-school",
+        "method": "get",
+    }
+    LOGIN_TOKEN = {
+        "endpoint": "/api/3/logintoken",
+        "method": "get",
+    }
+    WEB_MODULES = {
+        "endpoint": "/api/3/webmodule",
+        "method": "get",
+    }
+    SUBSTITUTIONS = {
+        "endpoint": "/api/3/substitutions",
+        "method": "get",
+    }
+    SUBJECTS = {
+        "endpoint": "/api/3/subjects",
+        "method": "get",
+    }
+    SUBJECT_THEMES = {
+        "endpoint": "/api/3/subjects/themes",
+        "method": "get",
+    }
+    MARKS_MEASURES = {
+        "endpoint": "/api/3/marks/measures",
+        "method": "get",
+    }
+    MARKS_FINAL = {
+        "endpoint": "/api/3/marks/final",
+        "method": "get",
+    }
+    MARKS_COUNT_NEW = {
+        "endpoint": "/api/3/marks/count-new",
+        "method": "get",
+    }
+    PAYMENTS_CLASSFUND_SUMMARY = {
+        "endpoint": "/api/3/payments/classfund/summary",
+        "method": "get",
+    }
+    PAYMENTS_CLASSFUND = {
+        "endpoint": "/api/3/payments/classfund",
+        "method": "get",
+    }
 
     def get(self, key: str) -> Any:
         """Get key value."""
