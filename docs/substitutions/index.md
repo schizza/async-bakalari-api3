@@ -73,15 +73,27 @@ class Substitution:
     time: str | None             # např. "8:00 - 8:45"
     type_abbrev: str | None
     type_name: str | None
+    display_type: str | None     # např. "SubstituteTeacher"
+    begin_time: str | None       # např. "12:45"
+    end_time: str | None
+    subject_abbrev: str | None   # předmět z podrobností hodiny
+    class_abbrev: str | None     # např. "6.B"
+    group_abbrev: str | None     # např. "celá"
+    room_abbrev: str | None      # učebna
 
+    subject: str | None          # change_subject, jinak subject_abbrev
     is_cancelled: bool           # change_type je Canceled, Cancelled nebo Removed
     def as_dict(self) -> dict[str, Any]: ...
 ```
 
 !!! note "Hodnoty change_type"
     Knihovna přebírá `ChangeType` beze změny z API.
-    V dokumentaci API se vyskytují `Canceled`, `Added` a `Removed`, školy mohou posílat i další hodnoty.
+    V dokumentaci API se vyskytují `Canceled`, `Added` a `Removed`, reálný server posílá i `Substitution`, `RoomChanged` a `Absence` (školní akce).
     `is_cancelled` pokrývá zrušené a vyjmuté hodiny, přidané hodiny a suplování ne.
+
+!!! tip "Předmět"
+    Reálný server nechává `ChangeSubject` prázdný a předmět posílá v podrobnostech hodiny (`ChangeLessonInfo`).
+    Použijte vlastnost `subject`, která vrátí předmět z toho pole, které server vyplnil.
 
 ### SubstitutionList
 
@@ -111,5 +123,5 @@ async with Substitutions(bakalari) as subst:
 tomorrow = date.today() + timedelta(days=1)
 for change in report.changes.on_date(tomorrow):
     stav = "odpadá" if change.is_cancelled else change.change_type
-    print(f"{change.hours} {change.change_subject or ''}: {stav}, {change.description}")
+    print(f"{change.hours} {change.subject or ''}: {stav}, {change.description}")
 ```
