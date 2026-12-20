@@ -47,15 +47,15 @@ autolabeler:
 exclude-labels:
   - "skip-changelog"
 
-change-template: |
-  - $TITLE (#$NUMBER) @$AUTHOR
-    $BODY
+# Title only: the PR body is review material, not release notes.
+change-template: "- $TITLE (#$NUMBER) @$AUTHOR"
 
 change-title-escapes: '\<*_&'
 
 replacers:
-  - search: "/^(feat|feature|fix|chore|docs|refactor|test|bug|fix|enhancement|enhance)(\\(.+\\))?:\\s*/i"
-    replace: ""
+  # Lines start with "- ", so anchor behind it and use the m flag (whole-body regex).
+  - search: "/^- (feat|feature|fix|chore|docs|refactor|test|bug|enhancement|enhance|ci|build|perf|style)(\\([^\\r\\n)]+\\))?:\\s*/gim"
+    replace: "- "
 
 sort-by: merged_at
 sort-direction: descending
@@ -63,8 +63,9 @@ sort-direction: descending
 exclude-contributors:
   - "dependabot[bot]"
   - "renovate[bot]"
+  - "github-actions[bot]"
   - "Copilot[bot]"
-  - "Codex[bod]"
+  - "chatgpt-codex-connector[bot]"
 
 template: |
   $CHANGES
