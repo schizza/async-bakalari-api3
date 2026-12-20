@@ -64,6 +64,52 @@ class ClassFundSummary:
 
 
 @dataclass(frozen=True)
+class PaymentInfo:
+    """Bank details for sending money to the class fund.
+
+    ``variable_symbol`` and ``specific_symbol`` are kept as strings because
+    leading zeros matter in bank transfers.
+    """
+
+    instructions: str = ""
+    bank_account: str = ""
+    variable_symbol: str = ""
+    specific_symbol: str = ""
+    amount: float = 0.0
+    message: str = ""
+
+    def as_dict(self) -> dict[str, Any]:
+        """Return the payment info as a JSON-serialisable dict."""
+        return {
+            "instructions": self.instructions,
+            "bank_account": self.bank_account,
+            "variable_symbol": self.variable_symbol,
+            "specific_symbol": self.specific_symbol,
+            "amount": self.amount,
+            "message": self.message,
+        }
+
+    def format(self) -> str:
+        """Return a human readable Czech summary."""
+        lines = []
+        if self.instructions:
+            lines.append(self.instructions)
+        lines.append(f"účet: {self.bank_account}")
+        lines.append(f"variabilní symbol: {self.variable_symbol}")
+        if self.specific_symbol:
+            lines.append(f"specifický symbol: {self.specific_symbol}")
+        if self.amount:
+            lines.append(f"částka: {_format_amount(self.amount)}")
+        if self.message:
+            lines.append(f"zpráva: {self.message}")
+        return "\n".join(lines)
+
+    def __str__(self) -> str:
+        """Return the formatted payment info."""
+        return self.format()
+
+
+@dataclass(frozen=True)
 class ClassFundItem:
     """One income (positive amount) or expense (negative amount)."""
 
@@ -203,6 +249,7 @@ class Payments:
         self.bakalari: Bakalari = bakalari
         self._last_summary: ClassFundSummary | None = None
         self._last_classfund: ClassFund | None = None
+        self._last_payment_info: PaymentInfo | None = None
 
     async def __aenter__(self) -> Self:
         """Support usage as an async context manager."""
@@ -237,6 +284,40 @@ class Payments:
         summary = self.parse_summary(data)
         self._last_summary = summary
         return summary
+
+    async def fetch_payment_info(self) -> PaymentInfo:
+        """Fetch the bank details for paying into the class fund.
+
+        Raises:
+            Ex.InvalidResponse: when the server does not return a JSON object.
+
+        """
+        log.debug("Fetching class fund payment info")
+        data = await self.bakalari.send_auth_request(EndPoint.PAYMENTS_CLASSFUND_INFO)
+        if not isinstance(data, dict):
+            raise Ex.InvalidResponse(
+                "Class fund payment info endpoint returned "
+                f"{type(data).__name__}, expected an object"
+            )
+        info = self.parse_payment_info(data)
+        self._last_payment_info = info
+        return info
+
+    def get_last_payment_info(self) -> PaymentInfo | None:
+        """Return the last fetched payment info, if any."""
+        return self._last_payment_info
+
+    @staticmethod
+    def parse_payment_info(data: dict[str, Any]) -> PaymentInfo:
+        """Parse the raw ``paymentsinfo`` payload into a ``PaymentInfo``."""
+        return PaymentInfo(
+            instructions=_as_str(data.get("Instructions")),
+            bank_account=_as_str(data.get("BankAccount")),
+            variable_symbol=_as_str(data.get("VariableSymbol")),
+            specific_symbol=_as_str(data.get("SpecificSymbol")),
+            amount=_as_float(data.get("Amount")),
+            message=_as_str(data.get("Message")),
+        )
 
     async def fetch_classfund(
         self,

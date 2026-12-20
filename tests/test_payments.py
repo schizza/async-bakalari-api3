@@ -12,6 +12,7 @@ from async_bakalari_api.payments import (
     ClassFundItem,
     ClassFundMonth,
     ClassFundSummary,
+    PaymentInfo,
     Payments,
 )
 import pytest
@@ -270,6 +271,49 @@ def test_parse_classfund_tolerates_garbage(caplog: pytest.LogCaptureFixture):
 
     assert Payments.parse_classfund({}).months == []
     assert Payments.parse_classfund({"MonthlyData": None}).months == []
+
+
+@pytest.mark.asyncio
+async def test_fetch_payment_info():
+    """fetch_payment_info parses the bank details and keeps symbols as strings."""
+    payload = {
+        "Instructions": "Pro platbu použijte účet níže.",
+        "BankAccount": "76327632/0300",
+        "VariableSymbol": 123456789,
+        "SpecificSymbol": 1111,
+        "Amount": 0,
+        "Message": "1.A  Novák Jan třídní fond",
+    }
+    dummy = DummyBakalari(payload)
+    client = Payments(dummy)  # type: ignore[arg-type]
+
+    assert client.get_last_payment_info() is None
+    info = await client.fetch_payment_info()
+    assert dummy.calls == [(EndPoint.PAYMENTS_CLASSFUND_INFO, {})]
+    assert info == PaymentInfo(
+        instructions="Pro platbu použijte účet níže.",
+        bank_account="76327632/0300",
+        variable_symbol="123456789",
+        specific_symbol="1111",
+        amount=0.0,
+        message="1.A  Novák Jan třídní fond",
+    )
+    assert client.get_last_payment_info() is info
+    assert info.as_dict()["variable_symbol"] == "123456789"
+    text = str(info)
+    assert "účet: 76327632/0300" in text
+    assert "variabilní symbol: 123456789" in text
+    assert "specifický symbol: 1111" in text
+    assert "částka" not in text
+    assert "zpráva: 1.A  Novák Jan třídní fond" in text
+
+    bare = Payments.parse_payment_info({"BankAccount": "1/0100", "Amount": 250})
+    assert bare.format() == "účet: 1/0100\nvariabilní symbol: \nčástka: 250,00 Kč"
+
+    dummy.payload = []
+    with pytest.raises(Ex.InvalidResponse):
+        await client.fetch_payment_info()
+    assert client.get_last_payment_info() is info
 
 
 @pytest.mark.asyncio

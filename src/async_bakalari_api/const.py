@@ -153,6 +153,10 @@ class EndPoint(Enum):
         "endpoint": "/api/3/payments/classfund",
         "method": "get",
     }
+    PAYMENTS_CLASSFUND_INFO = {
+        "endpoint": "/api/3/payments/classfund/paymentsinfo",
+        "method": "get",
+    }
 
     def get(self, key: str) -> Any:
         """Get key value."""
