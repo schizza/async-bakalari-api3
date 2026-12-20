@@ -41,6 +41,10 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
+         <loc>https://async-bakalari-api.schizza.cz/cli/dalsi/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
          <loc>https://async-bakalari-api.schizza.cz/cli/events/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
@@ -77,6 +81,10 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
+         <loc>https://async-bakalari-api.schizza.cz/final_marks/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
          <loc>https://async-bakalari-api.schizza.cz/homeworks/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
@@ -101,7 +109,27 @@
          <lastmod>2026-12-20</lastmod>
     </url>
     <url>
+         <loc>https://async-bakalari-api.schizza.cz/measures/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://async-bakalari-api.schizza.cz/payments/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://async-bakalari-api.schizza.cz/subjects/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://async-bakalari-api.schizza.cz/substitutions/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
          <loc>https://async-bakalari-api.schizza.cz/timetable/</loc>
+         <lastmod>2026-12-20</lastmod>
+    </url>
+    <url>
+         <loc>https://async-bakalari-api.schizza.cz/user/</loc>
          <lastmod>2026-12-20</lastmod>
     </url>
 </urlset>
