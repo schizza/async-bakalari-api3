@@ -1,39 +1,49 @@
 # Přihlášení a získání tokenů
 
-Přihlášení k serveru školy lze provést trojím způsobem.
+Přihlášení k serveru školy lze provést čtyřmi způsoby.
 
-* použitím jména a hesla `-F`
-* použitím souboru s tokeny (tyto se ale automaticky neukádají) `-C -cf`
-* použitím automatického kešování tokenů `--auto_cache`
+* automaticky s uložením konfigurace: `-a`
+* jménem a heslem: `-F` (nebo `-Ff` se souborem s údaji)
+* tokeny ze souboru bez ukládání: `-C -cf`
+* tokeny ze souboru s automatickým ukládáním obnovených tokenů: `--auto_cache`
 
-!!! danger "Nutné parametry školy!"
-    Pro přihlášení je nutné zadat, ke které škole se přihlašujete.
+!!! danger "Škola je povinná"
+    Při přihlášení je nutné zadat, ke které škole se přihlašujete: `-s ŠKOLA`, případně se seznamem škol ze souboru `-s ŠKOLA -sf skoly.json`.
+    Výjimkou je `-a`, které si školu po prvním přihlášení pamatuje.
 
-    Je tedy nutné vždy použít parametr `-s ŠKOLA` popřípadě s parameterm seznamu škol `-s ŠKOLA -sf seznam_skol.json`
+!!! notice "Automatická konfigurace (-a)"
+    Při prvním přihlášení s `-a` se vytvoří `config.json` (server školy) a `credentials.json` (tokeny).
+    Další běhy s `-a` už nepotřebují `-s`, `-sf`, `-cf` ani `--auto_cache` a obnovené tokeny se do souboru ukládají samy.
 
-!!! notice "Automatické vytvoření konfiguračního souboru"
-    Od verze 0.3.3 je možné vytvoření konfiguračního souboru s tokeny a API pointem školy.
-
-    Při prvním přihlášení lze použít 
-    ```bakalari -a -F JMENO HESLO -t MĚSTO -s ŠKOLA``` 
-    tím se vytvoří konfukurační soubor a soubor s tokeny, které se budou automaticky načítat při dalším použitím `-a` bez nutnosti zadávání `-s`, `-sf`, `--auto_cache`, `-cf`
-
-=== "Automatické uložení"
+=== "Automatické uložení (-a)"
     ```shell
-    bakalari -a -f JEMENO HESLO -t MĚSTO -s ŠKOLA
+    bakalari -a -F JMENO HESLO -t MĚSTO -s ŠKOLA
+
+    # dále
+    bakalari -a komens -u
     ```
 
-=== "Přihlášení heslem a zapsání tokenů do souboru"
+=== "Heslo a zápis tokenů do souboru"
     ```shell
     bakalari -F JMENO HESLO -cf tokeny.json -s ŠKOLA -t MĚSTO
     ```
 
-=== "Přihlášení pomocí tokenů bez kešování"
+=== "Heslo ze souboru"
     ```shell
-    bakalri -C -cf tokeny.json -s ŠKOLA -sf seznam_škol
+    # prihlaseni.json: {"username": "JMENO", "password": "HESLO"}
+    bakalari -Ff prihlaseni.json -cf tokeny.json -s ŠKOLA -t MĚSTO
     ```
 
-=== "Přihlášení s autmatickým kešováním"
+=== "Tokeny bez ukládání"
     ```shell
-    bakalari --auto_cache tokeny.json -s ŠKOLA -sf seznam_škol
+    bakalari -C -cf tokeny.json -s ŠKOLA -sf skoly.json komens -l
     ```
+
+=== "Tokeny s automatickým ukládáním"
+    ```shell
+    bakalari --auto_cache tokeny.json -s ŠKOLA -sf skoly.json komens -l
+    ```
+
+!!! warning "Soubory s tokeny"
+    Tokeny umožňují plný přístup k účtu.
+    Soubory `credentials.json` a `config.json` nikam nenahrávejte a nepřidávejte do gitu.

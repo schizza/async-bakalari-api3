@@ -1,104 +1,97 @@
 # Credentials
-Samotné tokeny i s `username` i `user_id` lze spravovat přes proměnou `Bakalari.credentials`
+
+Tokeny spolu s `username` a `user_id` drží neměnná datová třída `Credentials` z `async_bakalari_api.datastructure`.
+Je dostupná i přímo z balíčku: `from async_bakalari_api import Credentials`.
 
 !!! warning ""
-    Heslo se do kešovacího souboru neukládá, není dostupné ani v proměnné `credentials`
-
-Pojďme se kouknout na třídu `Credentials`, která se nachází v `async_bakalari_api.datastructure`
-
-??? note "class Credentials"
-    ``` py linenums="1"
-        @dataclass(frozen=True)
-        class Credentials:
-            """Credentials holder."""
-
-            username: str | None = None
-            access_token: str | None = None
-            refresh_token: str | None = None
-            user_id: str | None = None
-
-            @classmethod
-            def create(cls, data: dict[str, Any]) -> Credentials:
-                ...
-
-            @classmethod
-            def create_from_json(cls, data: dict[str, Any]) -> Credentials:
-                """Return class object from JSON dictionary."""
-                ...
-    ```
-Přistupovat k aktuálním datům lze z instance `Bakalari`
-
-``` py linenums="1"
-    username = bakalari.credentials.username
-    access_token = bakalari.credentials.access_token
-    refresh_token = bakalari.credentials.refresh_token
-    user_id = bakalari.credentials.user_id
-```
-
-Hodnoty v `Bakalari.credentials` jsou pouze pro čtení. Nové údaje předávejte při vytvoření instance `Bakalari` přes parametr `credentials`, nebo použijte `first_login(...)` či `load_credentials(...)`. Převod dat z payloadu serveru usnadňují metody `create` a `create_from_json()` (preferována).
-
-U metody `create()` se předpokládá datové pole takové, které zasílá přímo server:
-
-=== "create()"
-    ``` py linenums="1"
-
-        from async_bakalari_api.datastructure import Credentials
-        from async_bakalari_api import Bakalari
-
-        # payload tak, jak ho vrací server (klíče včetně 'bak:UserId')
-        nove_udaje = {
-            "bak:UserId": "user_id",
-            "access_token": "nový access_token",
-            "refresh_token": "nový refresh_token",
-            "username": "nové username"
-        }
-
-        creds = Credentials.create(nove_udaje)
-        bakalari = Bakalari(server="http://server", credentials=creds)
-    ```
-=== "create_from_json()"
-    ```py linenums="1"
-        
-        from async_bakalari_api.datastructure import Credentials
-        from async_bakalari_api import Bakalari
-
-        nove_udaje = {
-            "user_id": "nové user_id",
-            "access_token": "nový access_token",
-            "refresh_token": "nový refresh_token",
-            "username": "nové username"
-        }
-
-        creds = Credentials.create_from_json(nove_udaje)
-        bakalari = Bakalari(server="http://server", credentials=creds)
-    ```
-
-## Nahrání uložených údajů
-
-Jak již bylo řečeno, `Bakalari` umožňují automatické ukládání `Credentials` do souboru ve formátu `json`
-
-Jejich získání zpět je možné pomocí metody `load_credentials`
-
-!!! notice def "load_credentials(self, filename: str) -> Credentials | bool"
-    Jako argument se zadává jméno souboru.
-    Vrací `Credentials`, které také hned ukládá do `Bakalari.credentials`
-
-!!! danger ""
-    Při neúspěchu vrací `False`
-
-Po zvolání metody `load_credentials` máme tedy v instanci `bakalari` aktuální údaje a lze je využít rovnou při přihlášení.
+    Heslo se do souboru s tokeny neukládá a není dostupné ani v `credentials`.
 
 ```py linenums="1"
-    from async_bakalari_api.datastructure import Schools
-    from async_bakalari_api import Bakalari
+@dataclass(frozen=True)
+class Credentials:
+    username: str | None = None
+    access_token: str | None = None
+    refresh_token: str | None = None
+    user_id: str | None = None
 
-    school: Schools = await Schools().load_from_file("schools_data.json")
-    bakalari = Bakalari(
-        server=school.get_url("část jména školy"), 
-        auto_cache_credentials=True,
-        cache_filename="credentials.json"
-    )
-    bakalari.load_credentials("credentials.json")
+    @classmethod
+    def create(cls, data: dict[str, Any]) -> Credentials: ...
+    @classmethod
+    def create_from_json(cls, data: dict[str, Any]) -> Credentials: ...
+```
 
-    ... nyní již můžeme provádět autorizované dotazy na server školy
+Aktuální hodnoty čtete z instance `Bakalari`.
+
+```py linenums="1"
+username = bakalari.credentials.username
+access_token = bakalari.credentials.access_token
+refresh_token = bakalari.credentials.refresh_token
+user_id = bakalari.credentials.user_id
+```
+
+Hodnoty jsou jen pro čtení.
+Nové údaje předáte při vytvoření instance `Bakalari` parametrem `credentials`, nebo je získáte metodami `first_login()` a `load_credentials()`.
+
+## Vytvoření z dat
+
+`create()` očekává tvar odpovědi serveru (klíč `bak:UserId`), `create_from_json()` tvar, ve kterém knihovna tokeny ukládá do souboru.
+
+=== "create()"
+    ```py linenums="1"
+    from async_bakalari_api import Bakalari, Credentials
+
+    payload = {
+        "bak:UserId": "user_id",
+        "access_token": "access_token",
+        "refresh_token": "refresh_token",
+        "username": "username",
+    }
+
+    creds = Credentials.create(payload)
+    bakalari = Bakalari(server="https://server_skoly", credentials=creds)
+    ```
+
+=== "create_from_json()"
+    ```py linenums="1"
+    from async_bakalari_api import Bakalari, Credentials
+
+    data = {
+        "user_id": "user_id",
+        "access_token": "access_token",
+        "refresh_token": "refresh_token",
+        "username": "username",
+    }
+
+    creds = Credentials.create_from_json(data)
+    bakalari = Bakalari(server="https://server_skoly", credentials=creds)
+    ```
+
+## Uložení a načtení ze souboru
+
+```py
+def save_credentials(self, filename: str | None = None) -> bool
+def load_credentials(self, filename: str) -> Credentials | bool
+```
+
+- `save_credentials()` uloží aktuální tokeny jako JSON, bez argumentu do `cache_filename`.
+- `load_credentials()` načte tokeny ze souboru, uloží je do `Bakalari.credentials` a vrátí je.
+
+!!! danger ""
+    Při neúspěchu obě metody vrací `False` a zalogují chybu.
+    `load_credentials()` navíc nastaví prázdné `Credentials`.
+
+```py linenums="1"
+from async_bakalari_api import Bakalari, Schools
+
+schools = await Schools().load_from_file("skoly.json")
+bakalari = Bakalari(
+    server=schools.get_url("část názvu školy"),
+    auto_cache_credentials=True,
+    cache_filename="credentials.json",
+)
+# se zapnutým auto_cache_credentials se tokeny načetly už v konstruktoru,
+# jinak je načtěte ručně:
+bakalari.load_credentials("credentials.json")
+
+# teď už lze posílat autorizované požadavky
 ```

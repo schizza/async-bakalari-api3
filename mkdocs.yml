@@ -82,10 +82,20 @@ nav:
       - Přehled API: marks/api.md
   - Timetable:
       - timetable/index.md
+  - Homeworks:
+      - homeworks/index.md
   - Absence:
       - absence/index.md
+  - Events:
+      - events/index.md
   - CLI:
       - cli/index.md
       - Seznam škol: cli/seznam_skol.md
       - Přihlášení (tokeny): cli/tokeny.md
       - Zprávy: cli/komens.md
+      - Známky: cli/marks.md
+      - Rozvrh: cli/timetable.md
+      - Úkoly: cli/homeworks.md
+      - Absence: cli/absence.md
+      - Akce: cli/events.md
+      - Vlastní požadavek: cli/request.md

@@ -1,39 +1,45 @@
-# Stažení přílohy zprávy
+# Stažení přílohy
 
-Zprávy v Komens mohou obsahovat přílohy, které mají své `ID` (typ `str`). Stažení přílohy je možné příkazem `Komens.get_attachment`.
+Zprávy mohou obsahovat přílohy, každá má své `id` a `name`.
+Přílohu stáhne metoda `get_attachment()`.
 
 ```py
-    async def get_attachment(self, id: str) -> tuple[str, bytes]:
+async def get_attachment(self, id: str) -> tuple[str, bytes] | bool
 ```
 
 !!! notice ""
-    Vrací tuple (filename: str, filedata: bytes)
+    Vrací dvojici `(filename, filedata)`.
 
 !!! danger ""
-    Při chybě vrací False (např. expirované/invalidní tokeny, síťová chyba apod.). Volání je autorizované; při expirovaném access tokenu se provede automatický refresh přes refresh token a požadavek se zopakuje.
+    Při chybě (neplatné ID, síťová chyba) vrací `False` a chybu zaloguje.
+    Při expirovaném access tokenu se nejprve provede automatická obnova a požadavek se zopakuje.
 
-=== "Py"
+=== "Python"
+    ```py linenums="1" title="Uložení všech příloh nepřečtených zpráv"
+    from async_bakalari_api import Bakalari, Komens
 
-    ```py linenums="1" title="Příklad uložení přílohy do souboru."
-        from async_bakalari_api import Bakalari
-        from async_bakalari_api.komens import Komens
+    bakalari = Bakalari("https://server_skoly")
+    bakalari.load_credentials("credentials.json")
+    komens = Komens(bakalari)
 
-        bakalari = Bakalari("http://server")
-        bakalari.load_credentials("credentials.json")
-        komens = Komens(bakalari)
-
-        filename, filedata = await komens.get_attachment("ID_přílohy")
-
-        with open(filename, "wb") as fi:
-            fi.write(filedata)
+    for msg in await komens.get_unread_messages():
+        for att in msg.attachments:
+            result = await komens.get_attachment(att.id)
+            if not result:
+                continue
+            filename, filedata = result
+            with open(filename, "wb") as fi:
+                fi.write(filedata)
     ```
+
 === "CLI"
-    ``` shell
-    # přihlaš se automaticky pomocí tokenů (--autocache)
-    # načti školy ze souboru skoly.json (-sf)
-    # použij url školy "škola"
-    # z komens stáhni zprávy (--messages)
-    # ulož přílohu s ID přílohy 1
+    ```shell
+    # jedna příloha podle ID
+    bakalari -a komens --attachment "ID přílohy"
 
-    bakalari --auto_cache credentials.json -sf skoly.json -s "škola" komens --messages --attachment 1
+    # při výpisu zpráv rovnou uložit všechny přílohy
+    bakalari -a komens -l -sa
     ```
+
+!!! tip "Přílohy úkolů"
+    Stejný endpoint vrací i přílohy domácích úkolů, viz [Homeworks](../homeworks/index.md#get_attachment).

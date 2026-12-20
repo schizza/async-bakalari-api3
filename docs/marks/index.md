@@ -1,11 +1,14 @@
 # Modul Marks
 
-Modul `Marks` slouží k načítání a práci se známkami. Umí:
+Modul `Marks` slouží k načítání a práci se známkami.
+Umí:
+
 - stáhnout známky ze serveru školy,
-- pracovat s předměty a jejich známkami (včetně nových známek),
-- filtrovat známky podle data nebo rozsahu datumů,
-- vracet známky seskupené podle předmětů,
-- formátovaný výstup
+- pracovat s předměty a jejich známkami, včetně nových a nepodepsaných známek,
+- filtrovat známky podle data nebo rozsahu dat,
+- vracet známky seskupené podle předmětů nebo jako plochý seznam a snapshot,
+- podepsat známky za rodiče,
+- formátovaný výstup a souhrn průměrů.
 
 Tento modul již provádí autorizované dotazy, takže je nutné již mít údaje o [tokenech](../bakalari/credentials.md), případně provést [první přihlášení](../bakalari/first_login.md).
 
@@ -24,10 +27,9 @@ class Marks:
     Jako jediný parametr přijímá inicializovanou instanci `Bakalari`.
 
     ``` py linenums="1"
-    from async_bakalari_api import Bakalari
-    from async_bakalari_api.marks import Marks
+    from async_bakalari_api import Bakalari, Marks
 
-    bakalari = Bakalari("http://server")
+    bakalari = Bakalari("https://server_skoly")
     bakalari.load_credentials("credentials.json")
 
     marks = Marks(bakalari)
@@ -73,6 +75,7 @@ Známky a předměty se ukládají do speciálních tříd, které modul použí
   - `is_points: bool` - zda je známka bodová
   - `points_text: str | None` - textová reprezentace bodů
   - `max_points: int | None` - maximální počet bodů
+  - `confirmed: bool` - známka je podepsaná (`MarkConfirmationState == "Confirmed"`)
 
 - `MarkOptionsBase`
   - `id: str`
@@ -146,6 +149,30 @@ for subj in new_marks_grouped:
 
 ---
 
+## Nepodepsané známky a podepsání
+
+Školy mohou vyžadovat podpis známek rodičem.
+Nepodepsané známky mají `confirmed=False`.
+
+``` py linenums="1" title="Nepodepsané známky"
+unsigned = await marks.get_unconfirmed_marks()
+for subj in unsigned:
+    print(subj.name, [m.caption for m in subj.marks])
+```
+
+Podepsání se provádí po předmětech, metoda přijímá seznam ID předmětů.
+Server vrátí prázdnou odpověď `200`, nebo `204`, pokud už bylo vše podepsané.
+
+``` py linenums="1" title="Podepsání všech nepodepsaných známek"
+await marks.async_sign_marks([subj.id for subj in unsigned])
+```
+
+!!! danger "Nevratná akce"
+    Podpis známek nelze vzít zpět.
+    Volejte ji jen po výslovném potvrzení uživatelem.
+
+---
+
 ## Kompletní přehled známek (seskupeno dle předmětů)
 
 ### Vrátit jako data
@@ -175,6 +202,15 @@ print(text)
 ```
 
 ---
+
+### Iterace po skupinách (iter_grouped)
+
+Synchronní generátor nad už načtenými známkami, vhodný pro vlastní filtry.
+
+``` py linenums="1" title="Vlastní filtr"
+for subject, subject_marks in marks.iter_grouped(predicate=lambda m: m.is_new and not m.confirmed):
+    print(subject.abbr, len(subject_marks))
+```
 
 ## Plochý výpis (get_flat)
 

@@ -1,12 +1,12 @@
 # Podrobná instalace
 
-Aplikace je kompletně napsána v `Pythonu` verze 3.12
+Knihovna je napsána v Pythonu a vyžaduje verzi 3.13 nebo novější.
 
-Jak naistalovat Python přesahuje tuto dokumentaci, ale jednoduché postupy jsou k dispozici [napříkalad zde.](https://naucse.python.cz/lessons/beginners/install/)
+Jak nainstalovat Python přesahuje tuto dokumentaci, jednoduchý postup je [například zde](https://naucse.python.cz/lessons/beginners/install/).
 
 ## Nové virtuální prostředí
 
-Pokud máte již nainstalovaný Python vytvořte nové virtuální prostřední ve složce, kde chcete pracovat s `async_bakalari_api`
+Ve složce, kde chcete s knihovnou pracovat, vytvořte nové virtuální prostředí.
 
 === "Mac/Linux"
 
@@ -23,28 +23,32 @@ Pokud máte již nainstalovaný Python vytvořte nové virtuální prostřední 
     mkdir bakalari_test
     cd bakalari_test
 
-    py -3 -m venv venv
+    py -3 -m venv .venv
     ```
 
-Virtuální prostředí se musí vždy před použitím aktivovat.
+Virtuální prostředí se musí před použitím vždy aktivovat.
 
 === "Mac/Linux"
+
     ```zsh
-    source .venv/bin/acitvate
+    source .venv/bin/activate
     ```
 
 === "Windows"
+
     ```powershell
-    venv\Scripts\activate
+    .venv\Scripts\activate
     ```
 
 !!! note ""
-    Po aktivaci virtuálního prostředí se již příkazy nemění v závislosti na systému.
+    Po aktivaci virtuálního prostředí jsou další příkazy stejné na všech systémech.
 
-```py title="Instalace balíčku `async_bakalari_api`"
-
-python3 -m pip install async_bakalari_api
-
+```shell title="Instalace balíčku"
+python3 -m pip install async-bakalari-api
 ```
 
-Nyní již můžete využívat [`CLI`](cli/index.md)
+Po instalaci je dostupný příkaz [`bakalari`](cli/index.md).
+
+```shell
+bakalari -h
+```

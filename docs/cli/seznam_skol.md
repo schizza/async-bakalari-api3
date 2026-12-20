@@ -11,17 +11,17 @@ options:
 ```
 
 !!! note ""
-    K pouhému stažení seznamu škol nepotřebujeme přihlášení. Můžeme proto využít parametr `-N` pro neutorizované dotazy.
+    K pouhému stažení seznamu škol nepotřebujeme přihlášení. Můžeme proto využít parametr `-N` pro neautorizované dotazy.
 
 === "Zobrazení kompletního seznamu"
 
     ```shell
     bakalari -N schools --list
     ```
-=== "Stažení komplezního seznamu do souboru"
+=== "Stažení kompletního seznamu do souboru"
 
     ```shell
-    bakalari -N schools --list -s seznam_skol.json
+    bakalari -N schools -s seznam_skol.json
     ```
 
 !!! note "Omezení na město"
@@ -32,7 +32,8 @@ bakalari -N -t Ostrava schools -l
 ```
 
 !!! danger ""
-    Hledání v seznamu škol je rekursivní. Znamaná to tedy, že při zadání `-t Ostrava` se vyhledají všechna města, která obsahují `Ostrava`. Tedy i `Moravská Ostrava` nebo `Slezská Ostrava`.
+    Hledání v seznamu škol je ve výchozím stavu podřetězcové. Znamená to tedy, že při zadání `-t Ostrava` se vyhledají všechna města, která obsahují `Ostrava`. Tedy i `Moravská Ostrava` nebo `Slezská Ostrava`.
 
-    Stejně tak, pokud se zadá pouze část názvu města, např. `Prostěj` vyhledá `Prostejov`, ale i `Brodek u Prostějova`.
+    Stejně tak část názvu města, např. `Prostěj`, vyhledá `Prostějov`, ale i `Brodek u Prostějova`.
+    Přepínač `-nr` omezí hledání jen na města, která zadaným textem začínají.
 

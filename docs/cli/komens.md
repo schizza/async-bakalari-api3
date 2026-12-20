@@ -1,58 +1,71 @@
-# Zprávy (Komens)
+# Zprávy (komens)
 
-```shell
-bakalari komens -h
-usage: bakalari komens [-h] [-u] [-sa] [-l | -e ID_zprávy | -s SOUBOR] [--attachment ID_přílohy]
+```text
+usage: bakalari komens [-h] [-u] [-sa] [-nb] [-l | -e ID_zprávy | -s SOUBOR]
+                       [--attachment ID_přílohy]
 
 options:
-  -h, --help            show this help message and exit
   -u, --unread          Vypíše nepřečtené zprávy
   -sa, --save_attachment
                         Uloží automaticky přílohy zpráv do souboru
-  -l, --list            Vypíše přijaté zprávy
-  -e ID_zprávy, --extend ID_zprávy
-                        Vypíše podrobně zprávu s ID zprávy.
-  -s SOUBOR, --save SOUBOR
-                        Uloží zprávy do souboru
+  -nb, --noticeboard    Pracovat s nástěnkou místo běžných komens zpráv
+  -l, --list            Vypíše přijaté zprávy (nebo nástěnku s parametrem --noticeboard)
+  -e, --extend ID_zprávy
+                        Vypíše podrobně zprávu s ID zprávy (z nástěnky při použití --noticeboard).
+  -s, --save SOUBOR     Uloží zprávy do souboru
   --attachment ID_přílohy
                         Stáhne přílohu zprávy.
 ```
 
 !!! danger "Přihlášení"
-    K využití Komens již musíme mít přihlášení ke škole v podobě buď jméno/helso nebo platné tokeny. Jejich získání je posáno [zde](tokeny.md)
+    Komens vyžaduje přihlášení ke škole, viz [přihlášení a tokeny](tokeny.md).
+    Příklady níže používají `-a`, tedy uloženou konfiguraci.
 
-=== "Výpis všech zpráv do terminálu"
+=== "Výpis všech zpráv"
     ```shell
-    bakalari --auto_cache tokeny.json -sf seznam_skol.json -s "Gymnázium Židlochovice" komens -l
+    bakalari -a komens -l
     ```
 
-=== "Uložení všech zpráv do souboru"
+=== "Uložení zpráv do souboru"
     ```shell
-    bakalari --auto_cache tokeny.json -sf seznam_skol.json -s "Gymnázium Židlochovice" komens -s zpravy.json
+    bakalari -a komens -s zpravy.json
     ```
 
-Pokud jsou na severu nepřečetné zprávy, lze je získat použitím `-u`
-
-=== "Výpis nepřečtených zpráv"
+=== "Nepřečtené zprávy"
     ```shell
-    bakalari --auto_cache tokeny.json -sf seznam_skol.json -s "Gymnázium Židlochovice" komens -u -l
+    bakalari -a komens -u -l
     ```
 
 === "Uložení nepřečtených zpráv"
     ```shell
-        bakalari --auto_cache tokeny.json -sf seznam_skol.json -s "Gymnázium Židlochovice" komens -u -s zpravy.json"
+    bakalari -a komens -u -s zpravy.json
     ```
+
+## Nástěnka
+
+Přepínač `-nb` přepne všechny akce z přijatých zpráv na nástěnku.
+
+```shell
+bakalari -a komens -nb -l
+bakalari -a komens -nb -e "ID zprávy"
+```
+
+## Jedna zpráva
+
+```shell
+bakalari -a komens -e "ID zprávy"
+```
 
 ## Přílohy
 
-Přílohy zpráv lze stáhnout buď jednotlivě, pokud znáte `ID` přílohy nebo automaticky, pokud zpráva přílohy obsahuje.
+Přílohy lze stáhnout jednotlivě podle `ID` přílohy nebo automaticky u všech vypsaných zpráv.
 
-=== "Stažení prílohy"
+=== "Stažení přílohy"
     ```shell
-    bakalari --auto_cache tokeny.json -sf seznam_skol.json -s "Gymnázium Židlochovice" komens --attachment ID
+    bakalari -a komens --attachment "ID přílohy"
     ```
 
-=== "Automatické stažení přílohy"
+=== "Automatické stažení příloh"
     ```shell
-    bakalari --auto_cache tokeny.json -sf seznam_skol.json -s "Gymnázium Židlochovice" komens -l -sa
+    bakalari -a komens -l -sa
     ```
