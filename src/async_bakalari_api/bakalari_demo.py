@@ -14,11 +14,17 @@ from .absence import Absence
 from .bakalari import Bakalari
 from .datastructure import Credentials, Schools
 from .events import Events, EventScope
+from .final_marks import FinalMarks
 from .homeworks import Homeworks
 from .komens import Komens, MessageContainer
 from .logger_api import configure_logging
-from .marks import Marks
+from .marks import Marks, PredictedMark
+from .measures import Measures
+from .payments import Payments
+from .subjects import Subjects
+from .substitutions import Substitutions
 from .timetable import Timetable, TimetableContext
+from .user import User
 
 log = logging.getLogger(__name__)
 
@@ -172,19 +178,40 @@ async def marks(args, bakalari):  # noqa: C901
             date_from = datetime.fromisoformat(args.marks_from)
         except Exception as ex:
             print(
-                f"Neplatný formát data pro --from: {args.marks_from} (YYYY-MM-DD) — {ex}"
+                f"Neplatný formát data pro --from: {args.marks_from} (YYYY-MM-DD): {ex}"
             )
             return
     if getattr(args, "marks_to", None):
         try:
             date_to = datetime.fromisoformat(args.marks_to)
         except Exception as ex:
-            print(f"Neplatný formát data pro --to: {args.marks_to} (YYYY-MM-DD) — {ex}")
+            print(f"Neplatný formát data pro --to: {args.marks_to} (YYYY-MM-DD): {ex}")
             return
     subject_id = getattr(args, "marks_subject", None)
 
     m = Marks(bakalari=bakalari)
     await m.fetch_marks()
+
+    # what-if predictor
+    if getattr(args, "marks_what_if", None):
+        predicted: list[PredictedMark] = []
+        for raw in getattr(args, "marks_predict", None) or []:
+            text, _, weight = raw.partition(":")
+            try:
+                predicted.append(
+                    PredictedMark(text, weight=int(weight) if weight else 1)
+                )
+            except ValueError:
+                print(
+                    f"Neplatná známka pro --mark: {raw} (očekáváno ZNÁMKA nebo ZNÁMKA:VÁHA)"
+                )
+                return
+        if not predicted:
+            print("Zadejte alespoň jednu známku parametrem --mark.")
+            return
+        result = await m.what_if(args.marks_what_if, predicted)
+        print(result.format())
+        return
 
     # subjects list
     if getattr(args, "marks_subjects", False):
@@ -409,6 +436,142 @@ async def events(args, bakalari):
 
     for ev in event_list:
         print(ev)
+
+
+async def user(args, bakalari):
+    """User command."""
+    client = User(bakalari=bakalari)
+
+    if getattr(args, "user_at_school", False):
+        at_school = await client.student_at_school()
+        print("Žák je ve škole." if at_school else "Žák není ve škole.")
+        return
+
+    if getattr(args, "user_login_token", False):
+        print(await client.login_token())
+        return
+
+    if getattr(args, "user_web_modules", False):
+        modules = await client.web_modules()
+        for module in modules.modules:
+            print(f"{module.name}: {module.url}")
+        if modules.dashboard:
+            print(f"Nástěnka: {modules.dashboard.url}")
+        return
+
+    info = await client.fetch()
+
+    if getattr(args, "user_save", None):
+        await w(args.user_save, info.as_dict())
+        print(f"Informace o uživateli uloženy do {args.user_save}")
+        return
+
+    print(info)
+
+
+async def substitutions(args, bakalari):
+    """Substitutions command."""
+    from_date = None
+    if getattr(args, "subst_from", None):
+        from_date = datetime.strptime(args.subst_from, "%Y-%m-%d").date()
+
+    report = await Substitutions(bakalari=bakalari).fetch(from_date)
+
+    if getattr(args, "subst_save", None):
+        await w(args.subst_save, report.as_dict())
+        print(f"Změny v rozvrhu uloženy do {args.subst_save}")
+        return
+
+    print(report.format())
+
+
+async def subjects(args, bakalari):
+    """Subjects command."""
+    client = Subjects(bakalari=bakalari)
+
+    if getattr(args, "subjects_themes", None):
+        themes = await client.fetch_themes(args.subjects_themes)
+        if getattr(args, "subjects_save", None):
+            await w(args.subjects_save, themes.as_dict())
+            print(f"Témata uložena do {args.subjects_save}")
+            return
+        print(themes)
+        return
+
+    subject_list = await client.fetch()
+
+    if getattr(args, "subjects_save", None):
+        await w(args.subjects_save, subject_list.json())
+        print(f"Předměty uloženy do {args.subjects_save}")
+        return
+
+    for subject in subject_list:
+        print(subject)
+
+
+async def measures(args, bakalari):
+    """Measures command."""
+    measure_list = await Measures(bakalari=bakalari).fetch()
+
+    if getattr(args, "measures_save", None):
+        await w(args.measures_save, measure_list.json())
+        print(f"Výchovná opatření uložena do {args.measures_save}")
+        return
+
+    if not measure_list:
+        print("Žádná výchovná opatření.")
+        return
+
+    for measure in measure_list:
+        print(measure)
+
+
+async def final_marks(args, bakalari):
+    """Print or save the certificates (final marks)."""
+    terms = await FinalMarks(bakalari=bakalari).fetch()
+
+    if getattr(args, "final_save", None):
+        await w(args.final_save, terms.json())
+        print(f"Vysvědčení uložena do {args.final_save}")
+        return
+
+    if not terms:
+        print("Žádná vysvědčení.")
+        return
+
+    if getattr(args, "final_latest", False):
+        latest = terms.latest()
+        if latest:
+            print(latest.format())
+        return
+
+    for term in terms:
+        print(term.format())
+        print()
+
+
+async def payments(args, bakalari):
+    """Payments command."""
+    client = Payments(bakalari=bakalari)
+
+    if getattr(args, "pay_info", False):
+        print(await client.fetch_payment_info())
+        return
+
+    if getattr(args, "pay_summary", False):
+        print(await client.fetch_summary())
+        return
+
+    fund = await client.fetch_classfund(
+        sort=getattr(args, "pay_sort", None), search=getattr(args, "pay_search", None)
+    )
+
+    if getattr(args, "pay_save", None):
+        await w(args.pay_save, fund.as_dict())
+        print(f"Platby uloženy do {args.pay_save}")
+        return
+
+    print(fund.format())
 
 
 async def homeworks(args, bakalari):  # noqa: C901
@@ -784,6 +947,12 @@ def main() -> None:
         help="Vypíše známky (volitelně filtrování dle data/předmětu).",
     )
     marks_action.add_argument(
+        "--what-if",
+        dest="marks_what_if",
+        metavar="SUBJECT_ID",
+        help="Předvídač: spočítá průměr předmětu se známkami z --mark.",
+    )
+    marks_action.add_argument(
         "-s",
         "--save",
         dest="marks_save",
@@ -833,6 +1002,13 @@ def main() -> None:
         dest="marks_unconfirmed",
         action="store_true",
         help="Pouze nepotvrzené známky.",
+    )
+    marks_parser.add_argument(
+        "--mark",
+        dest="marks_predict",
+        action="append",
+        metavar="ZNÁMKA[:VÁHA]",
+        help="Předpokládaná známka pro --what-if, lze opakovat (např. --mark 1:5 --mark 2).",
     )
     marks_parser.set_defaults(func=marks)
 
@@ -980,6 +1156,136 @@ def main() -> None:
         help="Uloží akce do souboru (JSON).",
     )
     events_parser.set_defaults(func=events)
+
+    # User command
+    user_parser = subparser.add_parser("user", help="Informace o uživateli")
+    user_action = user_parser.add_mutually_exclusive_group()
+    user_action.add_argument(
+        "--at-school",
+        dest="user_at_school",
+        action="store_true",
+        help="Vypíše, zda je žák právě ve škole (vyžaduje modul Přístupový systém).",
+    )
+    user_action.add_argument(
+        "--login-token",
+        dest="user_login_token",
+        action="store_true",
+        help="Vypíše jednorázový token pro přihlášení do webu Bakalářů.",
+    )
+    user_action.add_argument(
+        "--web-modules",
+        dest="user_web_modules",
+        action="store_true",
+        help="Vypíše moduly webu školy.",
+    )
+    user_action.add_argument(
+        "-s",
+        "--save",
+        dest="user_save",
+        metavar="SOUBOR.json",
+        help="Uloží informace o uživateli do souboru (JSON).",
+    )
+    user_parser.set_defaults(func=user)
+
+    # Substitutions command
+    subst_parser = subparser.add_parser("substitutions", help="Změny v rozvrhu")
+    subst_parser.add_argument(
+        "--from",
+        dest="subst_from",
+        metavar="YYYY-MM-DD",
+        help="Změny na 14 dní od tohoto data, jinak od pondělí tohoto týdne.",
+    )
+    subst_parser.add_argument(
+        "-s",
+        "--save",
+        dest="subst_save",
+        metavar="SOUBOR.json",
+        help="Uloží změny do souboru (JSON).",
+    )
+    subst_parser.set_defaults(func=substitutions)
+
+    # Subjects command
+    subjects_parser = subparser.add_parser("subjects", help="Předměty a učitelé")
+    subjects_parser.add_argument(
+        "--themes",
+        dest="subjects_themes",
+        metavar="ID_předmětu",
+        help="Vypíše probraná témata v předmětu místo seznamu předmětů.",
+    )
+    subjects_parser.add_argument(
+        "-s",
+        "--save",
+        dest="subjects_save",
+        metavar="SOUBOR.json",
+        help="Uloží předměty (nebo témata) do souboru (JSON).",
+    )
+    subjects_parser.set_defaults(func=subjects)
+
+    # Measures command
+    measures_parser = subparser.add_parser("measures", help="Výchovná opatření")
+    measures_parser.add_argument(
+        "-s",
+        "--save",
+        dest="measures_save",
+        metavar="SOUBOR.json",
+        help="Uloží výchovná opatření do souboru (JSON).",
+    )
+    measures_parser.set_defaults(func=measures)
+
+    # Final marks command
+    final_parser = subparser.add_parser("final", help="Vysvědčení")
+    final_action = final_parser.add_mutually_exclusive_group()
+    final_action.add_argument(
+        "-l",
+        "--latest",
+        dest="final_latest",
+        action="store_true",
+        help="Vypíše jen poslední vysvědčení.",
+    )
+    final_action.add_argument(
+        "-s",
+        "--save",
+        dest="final_save",
+        metavar="SOUBOR.json",
+        help="Uloží vysvědčení do souboru (JSON).",
+    )
+    final_parser.set_defaults(func=final_marks)
+
+    # Payments command
+    pay_parser = subparser.add_parser("payments", help="Třídní fond")
+    pay_action = pay_parser.add_mutually_exclusive_group()
+    pay_action.add_argument(
+        "--summary",
+        dest="pay_summary",
+        action="store_true",
+        help="Vypíše zůstatek třídního fondu.",
+    )
+    pay_action.add_argument(
+        "--info",
+        dest="pay_info",
+        action="store_true",
+        help="Vypíše platební údaje pro zaslání peněz do fondu.",
+    )
+    pay_action.add_argument(
+        "-s",
+        "--save",
+        dest="pay_save",
+        metavar="SOUBOR.json",
+        help="Uloží seznam plateb do souboru (JSON).",
+    )
+    pay_parser.add_argument(
+        "--sort",
+        dest="pay_sort",
+        choices=("asc", "desc"),
+        help="Řazení plateb podle data.",
+    )
+    pay_parser.add_argument(
+        "--search",
+        dest="pay_search",
+        metavar="TEXT",
+        help="Vyhledá platby podle textu.",
+    )
+    pay_parser.set_defaults(func=payments)
 
     # Homeworks command
     homeworks_parser = subparser.add_parser("homeworks", help="Domácí úkoly")
