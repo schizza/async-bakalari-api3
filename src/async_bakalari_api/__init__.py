@@ -4,6 +4,7 @@ from .absence import Absence, AbsenceReport
 from .bakalari import Bakalari
 from .bakalari_demo import main
 from .datastructure import Credentials, Schools
+from .events import Event, EventList, Events, EventScope
 from .exceptions import Ex
 from .homeworks import Homeworks
 from .komens import Komens
@@ -16,6 +17,10 @@ __all__ = [
     "AbsenceReport",
     "Bakalari",
     "Credentials",
+    "Event",
+    "EventList",
+    "EventScope",
+    "Events",
     "Ex",
     "main",
     "Schools",

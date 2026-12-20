@@ -93,6 +93,18 @@ class EndPoint(Enum):
         "endpoint": "/api/3/homeworks",
         "method": "put",
     }
+    EVENTS = {
+        "endpoint": "/api/3/events",
+        "method": "get",
+    }
+    EVENTS_MY = {
+        "endpoint": "/api/3/events/my",
+        "method": "get",
+    }
+    EVENTS_PUBLIC = {
+        "endpoint": "/api/3/events/public",
+        "method": "get",
+    }
 
     def get(self, key: str) -> Any:
         """Get key value."""

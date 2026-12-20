@@ -13,6 +13,7 @@ import orjson
 from .absence import Absence
 from .bakalari import Bakalari
 from .datastructure import Credentials, Schools
+from .events import Events, EventScope
 from .homeworks import Homeworks
 from .komens import Komens, MessageContainer
 from .logger_api import configure_logging
@@ -383,6 +384,31 @@ async def absence(args, bakalari):
         return
 
     print(report.format())
+
+
+async def events(args, bakalari):
+    """Events command."""
+    scope = getattr(args, "events_scope", None) or EventScope.MY
+    from_date = None
+    if getattr(args, "events_from", None):
+        from_date = datetime.strptime(args.events_from, "%Y-%m-%d").date()
+
+    event_list = await Events(bakalari=bakalari).fetch(scope, from_date)
+
+    if getattr(args, "events_save", None):
+        await w(args.events_save, event_list.json())
+        print(f"Akce uloženy do {args.events_save}")
+        return
+
+    if getattr(args, "events_upcoming", False):
+        event_list = event_list.upcoming()
+
+    if not event_list:
+        print("Žádné akce.")
+        return
+
+    for ev in event_list:
+        print(ev)
 
 
 async def homeworks(args, bakalari):  # noqa: C901
@@ -906,6 +932,53 @@ def main() -> None:
         help="Uloží absenci do souboru (JSON).",
     )
     absence_parser.set_defaults(func=absence)
+
+    # Events command
+    events_parser = subparser.add_parser("events", help="Akce (události školy)")
+    events_scope = events_parser.add_mutually_exclusive_group()
+    events_scope.add_argument(
+        "--my",
+        dest="events_scope",
+        action="store_const",
+        const=EventScope.MY,
+        help="Akce, kterých se uživatel účastní (výchozí).",
+    )
+    events_scope.add_argument(
+        "--all",
+        dest="events_scope",
+        action="store_const",
+        const=EventScope.ALL,
+        help="Všechny akce, které uživatel vidí.",
+    )
+    events_scope.add_argument(
+        "--public",
+        dest="events_scope",
+        action="store_const",
+        const=EventScope.PUBLIC,
+        help="Veřejné akce školy.",
+    )
+    events_parser.add_argument(
+        "--from",
+        dest="events_from",
+        metavar="YYYY-MM-DD",
+        help="Vrátí akce od tohoto data, jinak celý školní rok.",
+    )
+    events_action = events_parser.add_mutually_exclusive_group()
+    events_action.add_argument(
+        "-u",
+        "--upcoming",
+        dest="events_upcoming",
+        action="store_true",
+        help="Vypíše jen akce, které ještě neskončily.",
+    )
+    events_action.add_argument(
+        "-s",
+        "--save",
+        dest="events_save",
+        metavar="SOUBOR.json",
+        help="Uloží akce do souboru (JSON).",
+    )
+    events_parser.set_defaults(func=events)
 
     # Homeworks command
     homeworks_parser = subparser.add_parser("homeworks", help="Domácí úkoly")
