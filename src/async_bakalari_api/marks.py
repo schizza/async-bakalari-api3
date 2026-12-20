@@ -2,7 +2,7 @@
 
 import asyncio
 from collections.abc import Callable, Iterable
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from datetime import datetime
 import logging
 import re
@@ -102,6 +102,7 @@ class MarksBase:
     points_text: str | None
     max_points: int | None
     confirmed: bool
+    weight: int | None = None
 
     def __str__(self) -> str:
         """Return string representation of data."""
@@ -313,6 +314,89 @@ class FlatMark:
     max_points: int | None
     teacher: str | None
     confirmed: bool
+    weight: int | None = None
+
+
+@dataclass(frozen=True)
+class PredictedMark:
+    """A mark the student has not received yet, used by the what-if predictor.
+
+    ``mark_text`` is the mark as the school writes it ("1", "2-", "A").
+    ``weight`` is the weight the teacher would give it, ``max_points`` matters
+    only for points based marks.
+    """
+
+    mark_text: str
+    weight: int = 1
+    max_points: int = 0
+
+
+@dataclass(frozen=True)
+class WhatIfMark:
+    """One mark in the predictor response, existing or predicted (``id`` is None)."""
+
+    id: str | None
+    mark_text: str
+    weight: int | None
+    caption: str | None = None
+    date: datetime | None = None
+    is_points: bool = False
+    points_text: str | None = None
+    max_points: int | None = None
+
+    @property
+    def is_predicted(self) -> bool:
+        """Return True for the marks that were only predicted."""
+        return self.id is None
+
+    def as_dict(self) -> dict[str, Any]:
+        """Return the mark as a JSON-serialisable dict."""
+        data = asdict(self)
+        data["date"] = self.date.isoformat() if self.date else None
+        data["is_predicted"] = self.is_predicted
+        return data
+
+
+@dataclass(frozen=True)
+class WhatIfResult:
+    """Result of the what-if predictor for one subject."""
+
+    subject_id: str
+    subject_abbr: str
+    subject_name: str
+    average_text: str
+    average: float | None
+    marks: list[WhatIfMark] = field(default_factory=list)
+    points_only: bool = False
+    prediction_enabled: bool = True
+    temporary_mark: str = ""
+    subject_note: str = ""
+    temporary_mark_note: str = ""
+
+    @property
+    def predicted(self) -> list[WhatIfMark]:
+        """Return only the predicted marks."""
+        return [m for m in self.marks if m.is_predicted]
+
+    def as_dict(self) -> dict[str, Any]:
+        """Return the result as a JSON-serialisable dict."""
+        data = asdict(self)
+        data["marks"] = [m.as_dict() for m in self.marks]
+        return data
+
+    def format(self) -> str:
+        """Return a human readable Czech summary."""
+        lines = [f"{self.subject_name} ({self.subject_abbr})"]
+        for m in self.marks:
+            flag = "  (předpověď)" if m.is_predicted else ""
+            weight = f" váha {m.weight}" if m.weight is not None else ""
+            lines.append(f"  {m.mark_text:<4}{weight}{flag}")
+        lines.append(f"průměr: {self.average_text.strip() or '-'}")
+        return "\n".join(lines)
+
+    def __str__(self) -> str:
+        """Return the formatted result."""
+        return self.format()
 
 
 class FlatSnapshot(TypedDict):
@@ -350,6 +434,7 @@ class Marks:
             max_points=mark.max_points,
             teacher=mark.teacher,
             confirmed=mark.confirmed,
+            weight=mark.weight,
         )
 
     def _flat_to_dict(self, fm: FlatMark) -> dict[str, Any]:
@@ -421,6 +506,7 @@ class Marks:
                     points_text=mark.get("PointsText"),
                     max_points=mark.get("MaxPoints"),
                     confirmed=mark.get("MarkConfirmationState") == "Confirmed",
+                    weight=_as_optional_int(mark.get("Weight")),
                 )
             )
 
@@ -481,6 +567,112 @@ class Marks:
                 f"Marks count endpoint returned {type(data).__name__}, expected a number"
             )
         return data
+
+    async def what_if(
+        self,
+        subject_id: str,
+        new_marks: Iterable[PredictedMark | tuple[str, int] | str],
+    ) -> WhatIfResult:
+        """Ask the server what the subject average would be with extra marks.
+
+        The request body is the subject's current marks (as fetched by
+        ``fetch_marks``) followed by the predicted ones with ``Id`` null, so
+        call ``fetch_marks()`` first.
+        Each item of ``new_marks`` is a ``PredictedMark``, a ``(mark_text,
+        weight)`` tuple or a bare mark text with weight 1.
+
+        Raises:
+            ValueError: for an unknown subject or no predicted marks.
+            Ex.BadRequestException: the school has the predictor disabled for
+                the subject (the server answers 403).
+            Ex.InvalidResponse: when the server does not return a JSON object.
+
+        """
+        subject = self.subjects.get_subject(subject_id)
+        if subject is None:
+            raise ValueError(
+                f"Unknown subject {subject_id!r}, call fetch_marks() first"
+            )
+
+        predicted = [_as_predicted(item) for item in new_marks]
+        if not predicted:
+            raise ValueError("At least one predicted mark is required")
+
+        body: list[dict[str, Any]] = [
+            {
+                "Id": mark.id,
+                "MarkText": mark.marktext.text if mark.marktext else "",
+                "Weight": mark.weight if mark.weight is not None else 1,
+                "MaxPoints": mark.max_points or 0,
+                "SubjectId": subject_id,
+            }
+            for mark in subject.marks
+        ]
+        body.extend(
+            {
+                "Id": None,
+                "MarkText": item.mark_text,
+                "Weight": item.weight,
+                "MaxPoints": item.max_points,
+                "SubjectId": subject_id,
+            }
+            for item in predicted
+        )
+
+        response: Any = await self.bakalari.send_auth_request(
+            EndPoint.MARKS_WHAT_IF, json=body
+        )
+        if not isinstance(response, dict):
+            raise Ex.InvalidResponse(
+                f"What-if endpoint returned {type(response).__name__}, expected an object"
+            )
+        return self._parse_what_if(response, subject)
+
+    def _parse_what_if(
+        self, data: dict[str, Any], subject: SubjectsBase
+    ) -> WhatIfResult:
+        raw_subject = data.get("Subject")
+        raw_subject = raw_subject if isinstance(raw_subject, dict) else {}
+        marks: list[WhatIfMark] = []
+        raw_marks = data.get("Marks")
+        for raw in raw_marks if isinstance(raw_marks, list) else []:
+            if not isinstance(raw, dict):
+                log.warning("Skipping invalid what-if mark %r", raw)
+                continue
+            raw_date = raw.get("MarkDate")
+            try:
+                mark_date = (
+                    parser.parse(raw_date) if isinstance(raw_date, str) else None
+                )
+            except (ValueError, OverflowError):
+                mark_date = None
+            marks.append(
+                WhatIfMark(
+                    id=raw.get("Id") or None,
+                    mark_text=str(raw.get("MarkText") or ""),
+                    weight=_as_optional_int(raw.get("Weight")),
+                    caption=raw.get("Caption"),
+                    date=mark_date,
+                    is_points=bool(raw.get("IsPoints")),
+                    points_text=raw.get("PointsText"),
+                    max_points=_as_optional_int(raw.get("MaxPoints")),
+                )
+            )
+        average_text = str(data.get("AverageText") or "")
+        average = self.sanitize_number(average_text) if average_text.strip() else None
+        return WhatIfResult(
+            subject_id=str(raw_subject.get("Id") or subject.id),
+            subject_abbr=str(raw_subject.get("Abbrev") or subject.abbr).strip(),
+            subject_name=str(raw_subject.get("Name") or subject.name),
+            average_text=average_text,
+            average=average,
+            marks=marks,
+            points_only=bool(data.get("PointsOnly")),
+            prediction_enabled=bool(data.get("MarkPredictionEnabled", True)),
+            temporary_mark=str(data.get("TemporaryMark") or ""),
+            subject_note=str(data.get("SubjectNote") or ""),
+            temporary_mark_note=str(data.get("TemporaryMarkNote") or ""),
+        )
 
     async def get_subjects(self) -> list[SubjectsBase]:
         """Get list subjects."""
@@ -891,3 +1083,23 @@ class Marks:
         if not match:
             return 0.0
         return round(float(match.group(0).replace(",", ".")), 2)
+
+
+def _as_optional_int(value: Any) -> int | None:
+    """Coerce an API number to int, ``None`` when missing or malformed."""
+    if value is None or isinstance(value, bool):
+        return None
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _as_predicted(item: PredictedMark | tuple[str, int] | str) -> PredictedMark:
+    """Normalise the accepted spellings of a predicted mark."""
+    if isinstance(item, PredictedMark):
+        return item
+    if isinstance(item, tuple):
+        mark_text, weight = item
+        return PredictedMark(mark_text=str(mark_text), weight=int(weight))
+    return PredictedMark(mark_text=str(item))

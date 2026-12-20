@@ -190,3 +190,45 @@ async def test_cli_payments(capsys, tmp_path):
     await bakalari_demo.payments(Namespace(pay_save=str(target)), dummy)
     assert "Platby uloženy" in capsys.readouterr().out
     assert target.exists()
+
+
+@pytest.mark.asyncio
+async def test_cli_marks_what_if(capsys, monkeypatch):
+    """Marks --what-if parses --mark values and prints the predicted average."""
+    from src.async_bakalari_api.marks import WhatIfResult  # noqa: PLC0415
+
+    captured = {}
+
+    class FakeMarks:
+        def __init__(self, bakalari) -> None:
+            pass
+
+        async def fetch_marks(self) -> None:
+            pass
+
+        async def what_if(self, subject_id, predicted):
+            captured["subject"] = subject_id
+            captured["predicted"] = [(p.mark_text, p.weight) for p in predicted]
+            return WhatIfResult(
+                subject_id=subject_id,
+                subject_abbr="M",
+                subject_name="Matematika",
+                average_text="1,50",
+                average=1.5,
+            )
+
+    monkeypatch.setattr(bakalari_demo, "Marks", FakeMarks)
+
+    await bakalari_demo.marks(
+        Namespace(marks_what_if="101", marks_predict=["1:5", "2"]), None
+    )
+    assert captured == {"subject": "101", "predicted": [("1", 5), ("2", 1)]}
+    assert "průměr: 1,50" in capsys.readouterr().out
+
+    await bakalari_demo.marks(Namespace(marks_what_if="101", marks_predict=None), None)
+    assert "alespoň jednu známku" in capsys.readouterr().out
+
+    await bakalari_demo.marks(
+        Namespace(marks_what_if="101", marks_predict=["1:těžká"]), None
+    )
+    assert "Neplatná známka" in capsys.readouterr().out

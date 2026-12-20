@@ -145,6 +145,10 @@ class EndPoint(Enum):
         "endpoint": "/api/3/marks/count-new",
         "method": "get",
     }
+    MARKS_WHAT_IF = {
+        "endpoint": "/api/3/marks/what-if",
+        "method": "post",
+    }
     PAYMENTS_CLASSFUND_SUMMARY = {
         "endpoint": "/api/3/payments/classfund/summary",
         "method": "get",

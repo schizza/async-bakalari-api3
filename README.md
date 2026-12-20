@@ -48,7 +48,7 @@ Pokud vám ušetřila čas nebo nervy, můžete mi poslat pár šušňů na kafe
 | --- | --- | --- |
 | `Bakalari` | přihlášení jménem a heslem, automatická obnova a ukládání tokenů, seznam škol zapojených do Bakalářů | `/api/login`, `sluzby.bakalari.cz` |
 | `Komens` | přijaté zprávy a nástěnka, nepřečtené zprávy, označení jako přečtené, stažení příloh | `/api/3/komens/*` |
-| `Marks` | známky po předmětech, nové a nepodepsané známky, filtrování podle data, průměry, plochý výpis a snapshot pro ukládání, podepsání známek | `/api/3/marks`, `/api/3/marks/SetClassificationConfirmation` |
+| `Marks` | známky po předmětech, nové a nepodepsané známky, filtrování podle data, průměry, plochý výpis a snapshot pro ukládání, podepsání známek, předvídač průměru | `/api/3/marks`, `/api/3/marks/SetClassificationConfirmation`, `/api/3/marks/what-if`, `/api/3/marks/count-new` |
 | `Timetable` | aktuální rozvrh pro libovolný týden a stálý rozvrh, změny a suplování, filtr na třídu, skupinu, učitele, učebnu nebo žáka | `/api/3/timetable/actual`, `/api/3/timetable/permanent` |
 | `Homeworks` | domácí úkoly v zadaném období, nesplněné úkoly, označení úkolu jako hotový, počet úkolů k udělání, přílohy | `/api/3/homeworks/*` |
 | `Absence` | absence po dnech a po předmětech, součty za školní rok, procento zameškaných hodin proti hranici školy | `/api/3/absence/student` |
@@ -216,6 +216,10 @@ summary = await marks.get_all_marks_summary()  # průměry a počty
 
 new_ids, new_items = await marks.diff_ids(previous_ids)  # co přibylo od minula
 await marks.async_sign_marks([s.id for s in unsigned])  # podepsání známek
+
+# předvídač: jaký bude průměr, když přijde jednička s váhou 5 a dvojka
+result = await marks.what_if(subjects[0].id, [PredictedMark("1", weight=5), ("2", 1)])
+print(result.average_text)
 ```
 
 ### Timetable (rozvrh)
@@ -364,6 +368,7 @@ bakalari -a -F jmeno heslo -t Chomutov -s "Základní škola"
 bakalari -a komens -u                 # nepřečtené zprávy
 bakalari -a marks --summary           # průměry a počty známek
 bakalari -a marks -l --from 2026-09-01
+bakalari -a marks --what-if ID_PREDMETU --mark 1:5 --mark 2   # předvídač průměru
 bakalari -a timetable                 # rozvrh na tento týden
 bakalari -a timetable -p              # stálý rozvrh
 bakalari -a homeworks -u              # nesplněné úkoly
@@ -428,7 +433,6 @@ Chyby jsou ve jmenném prostoru `Ex`.
 Z [dokumentace API](https://github.com/bakalari-api/bakalari-api-v3/tree/master/moduly) knihovna zatím nepokrývá:
 
 - odesílání zpráv v Komens (`komens/message`, `komens/message-types`, koncepty),
-- předvídač průměru (`marks/what-if`),
 - pověřence GDPR (`gdpr/*`),
 - učitelskou třídní knihu (`classbook`, `lesson/*`), ke které rodič ani žák nemá práva.
 

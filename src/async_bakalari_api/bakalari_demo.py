@@ -18,7 +18,7 @@ from .final_marks import FinalMarks
 from .homeworks import Homeworks
 from .komens import Komens, MessageContainer
 from .logger_api import configure_logging
-from .marks import Marks
+from .marks import Marks, PredictedMark
 from .measures import Measures
 from .payments import Payments
 from .subjects import Subjects
@@ -178,19 +178,40 @@ async def marks(args, bakalari):  # noqa: C901
             date_from = datetime.fromisoformat(args.marks_from)
         except Exception as ex:
             print(
-                f"Neplatný formát data pro --from: {args.marks_from} (YYYY-MM-DD) — {ex}"
+                f"Neplatný formát data pro --from: {args.marks_from} (YYYY-MM-DD): {ex}"
             )
             return
     if getattr(args, "marks_to", None):
         try:
             date_to = datetime.fromisoformat(args.marks_to)
         except Exception as ex:
-            print(f"Neplatný formát data pro --to: {args.marks_to} (YYYY-MM-DD) — {ex}")
+            print(f"Neplatný formát data pro --to: {args.marks_to} (YYYY-MM-DD): {ex}")
             return
     subject_id = getattr(args, "marks_subject", None)
 
     m = Marks(bakalari=bakalari)
     await m.fetch_marks()
+
+    # what-if predictor
+    if getattr(args, "marks_what_if", None):
+        predicted: list[PredictedMark] = []
+        for raw in getattr(args, "marks_predict", None) or []:
+            text, _, weight = raw.partition(":")
+            try:
+                predicted.append(
+                    PredictedMark(text, weight=int(weight) if weight else 1)
+                )
+            except ValueError:
+                print(
+                    f"Neplatná známka pro --mark: {raw} (očekáváno ZNÁMKA nebo ZNÁMKA:VÁHA)"
+                )
+                return
+        if not predicted:
+            print("Zadejte alespoň jednu známku parametrem --mark.")
+            return
+        result = await m.what_if(args.marks_what_if, predicted)
+        print(result.format())
+        return
 
     # subjects list
     if getattr(args, "marks_subjects", False):
@@ -926,6 +947,12 @@ def main() -> None:
         help="Vypíše známky (volitelně filtrování dle data/předmětu).",
     )
     marks_action.add_argument(
+        "--what-if",
+        dest="marks_what_if",
+        metavar="SUBJECT_ID",
+        help="Předvídač: spočítá průměr předmětu se známkami z --mark.",
+    )
+    marks_action.add_argument(
         "-s",
         "--save",
         dest="marks_save",
@@ -975,6 +1002,13 @@ def main() -> None:
         dest="marks_unconfirmed",
         action="store_true",
         help="Pouze nepotvrzené známky.",
+    )
+    marks_parser.add_argument(
+        "--mark",
+        dest="marks_predict",
+        action="append",
+        metavar="ZNÁMKA[:VÁHA]",
+        help="Předpokládaná známka pro --what-if, lze opakovat (např. --mark 1:5 --mark 2).",
     )
     marks_parser.set_defaults(func=marks)
 

@@ -9,7 +9,7 @@ from src.async_bakalari_api.bakalari import Bakalari
 from src.async_bakalari_api.const import EndPoint
 from src.async_bakalari_api.datastructure import Credentials
 from src.async_bakalari_api.exceptions import Ex
-from src.async_bakalari_api.marks import Marks
+from src.async_bakalari_api.marks import Marks, PredictedMark, WhatIfResult
 
 fs = "http://fake_server"
 
@@ -416,6 +416,122 @@ async def test_async_sign_marks_success():
         assert res == {"ok": True}
 
     await bakalari.__aexit__()
+
+
+def _what_if_response():
+    return {
+        "Marks": [
+            {
+                "MarkDate": "2020-01-28T00:00:00+01:00",
+                "Caption": "Májovci",
+                "MarkText": "3",
+                "Weight": 5,
+                "SubjectId": "101",
+                "IsPoints": False,
+                "Id": "m1",
+                "PointsText": "",
+                "MaxPoints": 0,
+            },
+            {
+                "MarkDate": "2020-02-21T15:34:12+01:00",
+                "Caption": None,
+                "MarkText": "1",
+                "Weight": 3,
+                "SubjectId": "101",
+                "IsPoints": False,
+                "Id": None,
+                "PointsText": "",
+                "MaxPoints": 0,
+            },
+            "garbage",
+            {"Id": "x", "MarkText": "2", "Weight": "abc", "MarkDate": "not a date"},
+        ],
+        "Subject": {"Id": "101", "Abbrev": "MAT ", "Name": "Matematika"},
+        "AverageText": "2,25 ",
+        "TemporaryMark": "",
+        "SubjectNote": "",
+        "TemporaryMarkNote": "",
+        "PointsOnly": False,
+        "MarkPredictionEnabled": True,
+    }
+
+
+async def test_what_if_sends_existing_and_predicted_marks(caplog):
+    """what_if posts the subject's marks plus the predicted ones and parses the reply."""
+    marks = await _prepare_marks_instance()
+    url = fs + EndPoint.MARKS_WHAT_IF.get("endpoint")
+
+    with aioresponses() as m:
+        m.post(url=url, payload=_what_if_response(), headers={}, status=200)
+        result = await marks.what_if(
+            "101", [PredictedMark("1", weight=3), ("2-", 2), "1"]
+        )
+        request = next(iter(m.requests.values()))[0]
+
+    body = request.kwargs["json"]
+    existing = [item for item in body if item["Id"] is not None]
+    predicted = [item for item in body if item["Id"] is None]
+    assert {item["Id"] for item in existing} == {"m1", "m2"}
+    assert all(item["SubjectId"] == "101" for item in body)
+    assert all(isinstance(item["Weight"], int) for item in body)
+    assert [(p["MarkText"], p["Weight"], p["MaxPoints"]) for p in predicted] == [
+        ("1", 3, 0),
+        ("2-", 2, 0),
+        ("1", 1, 0),
+    ]
+
+    assert isinstance(result, WhatIfResult)
+    assert result.subject_id == "101"
+    assert result.subject_abbr == "MAT"
+    assert result.subject_name == "Matematika"
+    assert result.average_text == "2,25 "
+    assert result.average == 2.25
+    assert result.prediction_enabled is True
+    assert [mk.mark_text for mk in result.marks] == ["3", "1", "2"]
+    assert [mk.is_predicted for mk in result.marks] == [False, True, False]
+    assert result.marks[0].date is not None
+    assert result.marks[2].weight is None
+    assert result.marks[2].date is None
+    assert len(result.predicted) == 1
+    assert "Skipping invalid what-if mark" in caplog.text
+
+    data = result.as_dict()
+    assert data["marks"][1]["is_predicted"] is True
+    assert data["marks"][0]["date"].startswith("2020-01-28")
+    text = str(result)
+    assert "Matematika (MAT)" in text
+    assert "(předpověď)" in text
+    assert "průměr: 2,25" in text
+
+    await marks.bakalari.__aexit__()
+
+
+async def test_what_if_validation_and_invalid_response():
+    """Unknown subject or no marks raise ValueError, non-object reply InvalidResponse."""
+    marks = await _prepare_marks_instance()
+    url = fs + EndPoint.MARKS_WHAT_IF.get("endpoint")
+
+    with pytest.raises(ValueError, match="Unknown subject"):
+        await marks.what_if("nope", ["1"])
+    with pytest.raises(ValueError, match="At least one"):
+        await marks.what_if("101", [])
+
+    with aioresponses() as m:
+        m.post(url=url, payload=["not", "an", "object"], headers={}, status=200)
+        with pytest.raises(Ex.InvalidResponse):
+            await marks.what_if("101", ["1"])
+
+    with aioresponses() as m:
+        m.post(
+            url=url, payload={"AverageText": "", "Marks": None}, headers={}, status=200
+        )
+        result = await marks.what_if("101", ["1"])
+    assert result.average is None
+    assert result.marks == []
+    assert result.subject_abbr == "MAT"
+    assert "průměr: -" in result.format()
+
+    await marks.bakalari.__aexit__()
 
 
 async def test_count_new_returns_number_or_raises():
