@@ -8,6 +8,7 @@ import pytest
 from src.async_bakalari_api.bakalari import Bakalari
 from src.async_bakalari_api.const import EndPoint
 from src.async_bakalari_api.datastructure import Credentials
+from src.async_bakalari_api.exceptions import Ex
 from src.async_bakalari_api.marks import Marks
 
 fs = "http://fake_server"
@@ -413,6 +414,24 @@ async def test_async_sign_marks_success():
         )
         res = await marks.async_sign_marks(["101", "202"])
         assert res == {"ok": True}
+
+    await bakalari.__aexit__()
+
+
+async def test_count_new_returns_number_or_raises():
+    """count_new returns the bare number, anything else is InvalidResponse."""
+    bakalari = Bakalari(server=fs, credentials=cred)
+    marks = Marks(bakalari)
+    url = fs + EndPoint.MARKS_COUNT_NEW.get("endpoint")
+
+    with aioresponses() as m:
+        m.get(url=url, payload=3, headers={}, status=200)
+        assert await marks.count_new() == 3
+
+    with aioresponses() as m:
+        m.get(url=url, payload={"count": 3}, headers={}, status=200)
+        with pytest.raises(Ex.InvalidResponse):
+            await marks.count_new()
 
     await bakalari.__aexit__()
 

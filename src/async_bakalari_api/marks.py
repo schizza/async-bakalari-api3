@@ -12,6 +12,7 @@ from dateutil import parser
 
 from .bakalari import Bakalari
 from .const import EndPoint
+from .exceptions import Ex
 
 log = logging.getLogger(__name__)
 
@@ -463,6 +464,23 @@ class Marks:
             EndPoint.SIGN_MARKS, json=subjects
         )
         return response
+
+    async def count_new(self) -> int:
+        """Return the server's count of new marks (endpoint ``marks/count-new``).
+
+        The upstream documentation notes the server tends to report zero once
+        the marks were shown in any client, so treat the value as a hint only.
+
+        Raises:
+            Ex.InvalidResponse: when the server does not return a number.
+
+        """
+        data = await self.bakalari.send_auth_request(EndPoint.MARKS_COUNT_NEW)
+        if isinstance(data, bool) or not isinstance(data, int):
+            raise Ex.InvalidResponse(
+                f"Marks count endpoint returned {type(data).__name__}, expected a number"
+            )
+        return data
 
     async def get_subjects(self) -> list[SubjectsBase]:
         """Get list subjects."""
