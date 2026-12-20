@@ -88,6 +88,13 @@ nav:
       - absence/index.md
   - Events:
       - events/index.md
+  - Další moduly:
+      - Substitutions (změny v rozvrhu): substitutions/index.md
+      - User (uživatel): user/index.md
+      - Subjects (předměty): subjects/index.md
+      - Measures (výchovná opatření): measures/index.md
+      - FinalMarks (vysvědčení): final_marks/index.md
+      - Payments (třídní fond): payments/index.md
   - CLI:
       - cli/index.md
       - Seznam škol: cli/seznam_skol.md
@@ -98,4 +105,5 @@ nav:
       - Úkoly: cli/homeworks.md
       - Absence: cli/absence.md
       - Akce: cli/events.md
+      - Další příkazy: cli/dalsi.md
       - Vlastní požadavek: cli/request.md
