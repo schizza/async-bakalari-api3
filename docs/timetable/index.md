@@ -14,8 +14,7 @@ Tento modul provádí autorizované dotazy. Před použitím tedy musíte mít p
 ## Třída Timetable
 
 ```py linenums="1" title="class Timetable"
-from async_bakalari_api import Bakalari
-from async_bakalari_api.timetable import Timetable
+from async_bakalari_api import Bakalari, Timetable
 
 class Timetable:
     """Client for fetching and parsing timetable endpoints."""
@@ -266,6 +265,20 @@ for atom in first_day.atoms:
 ```
 
 ---
+
+## Dny a změny
+
+- `DayEntry.day_type` nese typ dne z API, například `Workday`, `Weekend`, `Holiday` nebo `Celebration`. Ve dnech volna bývá `atoms` prázdné a popis v `description`.
+- `Atom.change` je `None` u běžné hodiny. Při suplování, přesunu nebo odpadlé hodině obsahuje `Change` s `change_type` (hodnoty přebírá knihovna beze změny z API, např. `Canceled`, `Added`, `Removed`, `Substitution`), popisem a časem.
+- Odpadlá hodina má zpravidla `subject_id=None`, informace o původní hodině je v `change.change_subject` a `change.description`.
+
+```py linenums="1" title="Změny v tomto týdnu"
+week = await tt.fetch_actual()
+for day in week.days:
+    for atom in day.atoms:
+        if atom.change:
+            print(day.date.date(), atom.hour_id, atom.change.change_type, atom.change.description)
+```
 
 ## Poznámky a chování
 
