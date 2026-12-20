@@ -305,7 +305,7 @@ report = await Substitutions(bakalari).fetch()  # 14 dní od pondělí tohoto t�
 report = await Substitutions(bakalari).fetch(from_date=date.today())
 
 for change in report.changes.on_date(date.today()):
-    print(change.hours, change.change_type, change.description, change.is_cancelled)
+    print(change.hours, change.subject, change.change_type, change.is_cancelled)
 ```
 
 Na rozdíl od rozvrhu je to plochý seznam změn, vhodný pro upozornění typu „zítra odpadá první hodina".

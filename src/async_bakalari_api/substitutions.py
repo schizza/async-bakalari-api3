@@ -41,6 +41,18 @@ class Substitution:
     time: str | None = None
     type_abbrev: str | None = None
     type_name: str | None = None
+    display_type: str | None = None
+    begin_time: str | None = None
+    end_time: str | None = None
+    subject_abbrev: str | None = None
+    class_abbrev: str | None = None
+    group_abbrev: str | None = None
+    room_abbrev: str | None = None
+
+    @property
+    def subject(self) -> str | None:
+        """Return the subject of the lesson, whichever field the server filled."""
+        return self.change_subject or self.subject_abbrev
 
     @property
     def is_cancelled(self) -> bool:
@@ -51,6 +63,7 @@ class Substitution:
         """Return the change as a JSON-serialisable dict."""
         data = asdict(self)
         data["day"] = self.day.isoformat()
+        data["subject"] = self.subject
         data["is_cancelled"] = self.is_cancelled
         return data
 
@@ -61,8 +74,10 @@ class Substitution:
             parts.append(self.hours)
         if self.time:
             parts.append(f"({self.time})")
-        if self.change_subject:
-            parts.append(self.change_subject)
+        if self.subject:
+            parts.append(self.subject)
+        if self.room_abbrev:
+            parts.append(f"uč. {self.room_abbrev}")
         if self.change_type:
             parts.append(f"[{self.change_type}]")
         if self.description:
@@ -226,6 +241,8 @@ class Substitutions:
                 log.warning("Skipping invalid substitution entry %r", raw)
                 continue
             day = _parse_date(raw.get("Day"))
+            lesson = raw.get("ChangeLessonInfo")
+            lesson = lesson if isinstance(lesson, dict) else {}
             if day is None:
                 log.warning("Skipping substitution without valid day %r", raw)
                 continue
@@ -239,6 +256,13 @@ class Substitutions:
                     time=_as_optional_str(raw.get("Time")),
                     type_abbrev=_as_optional_str(raw.get("TypeAbbrev")),
                     type_name=_as_optional_str(raw.get("TypeName")),
+                    display_type=_as_optional_str(raw.get("ChangeDisplayType")),
+                    begin_time=_as_optional_str(raw.get("BeginTime")),
+                    end_time=_as_optional_str(raw.get("EndTime")),
+                    subject_abbrev=_as_optional_str(lesson.get("SubjectAbbrev")),
+                    class_abbrev=_as_optional_str(lesson.get("ClassAbbrev")),
+                    group_abbrev=_as_optional_str(lesson.get("GroupAbbrev")),
+                    room_abbrev=_as_optional_str(lesson.get("RoomAbbrev")),
                 )
             )
         changes.sort(key=lambda item: item.day)

@@ -63,6 +63,30 @@ def build_payload() -> dict:
                 "TypeAbbrev": "supl",
                 "TypeName": "suplování",
             },
+            # Shape seen on a real server: subject only in ChangeLessonInfo.
+            {
+                "ChangeSubject": None,
+                "Day": "2026-06-17T00:00:00+02:00",
+                "Hours": "6. hod",
+                "ChangeType": "Substitution",
+                "ChangeDisplayType": "SubstituteTeacher",
+                "Description": "Suplování: Nováková Jana",
+                "Time": "12:45 - 13:30",
+                "TypeAbbrev": None,
+                "TypeName": None,
+                "AtomType": "Hour",
+                "ChangeLessonInfo": {
+                    "ClassAbbrev": "6.B",
+                    "GroupAbbrev": "celá",
+                    "IsClassGroup": True,
+                    "SubjectAbbrev": "M",
+                    "RoomAbbrev": "21",
+                },
+                "BeginTime": "12:45",
+                "EndTime": "13:30",
+                "Start": 0,
+                "Duration": 0,
+            },
         ],
     }
 
@@ -110,6 +134,7 @@ def test_parse_report_sorted_and_fields():
         date(2026, 6, 15),
         date(2026, 6, 15),
         date(2026, 6, 16),
+        date(2026, 6, 17),
         date(2026, 6, 18),
     ]
     # Server order within a day is kept (stable sort).
@@ -129,7 +154,20 @@ def test_parse_report_sorted_and_fields():
     assert cancelled.is_cancelled
     assert report.changes[0].is_cancelled  # Removed
     assert not report.changes[2].is_cancelled  # Substitution
-    assert not report.changes[3].is_cancelled  # Added
+    assert not report.changes[4].is_cancelled  # Added
+
+    real = report.changes[3]
+    assert real.change_subject is None
+    assert real.subject == "M"
+    assert cancelled.subject == "M"
+    assert real.display_type == "SubstituteTeacher"
+    assert (real.begin_time, real.end_time) == ("12:45", "13:30")
+    assert (real.class_abbrev, real.group_abbrev, real.room_abbrev) == (
+        "6.B",
+        "celá",
+        "21",
+    )
+    assert report.changes[0].room_abbrev is None
 
 
 def test_is_cancelled_variants():
@@ -150,7 +188,7 @@ def test_list_helpers():
     assert [c.change_type for c in changes.on_date(datetime(2026, 6, 16, 12))] == [
         "Substitution"
     ]
-    assert changes.on_date(date(2026, 6, 17)) == []
+    assert changes.on_date(date(2026, 6, 19)) == []
 
     assert [c.change_type for c in changes.between(date(2026, 6, 16))] == [
         "Substitution"
@@ -158,7 +196,7 @@ def test_list_helpers():
     assert [
         c.change_type
         for c in changes.between(datetime(2026, 6, 16, 8), datetime(2026, 6, 18, 20))
-    ] == ["Substitution", "Added"]
+    ] == ["Substitution", "Substitution", "Added"]
     with pytest.raises(ValueError, match="to_date"):
         changes.between(date(2026, 6, 18), date(2026, 6, 15))
 
@@ -184,8 +222,18 @@ def test_json_and_as_dict():
         "time": "10:00 - 11:40",
         "type_abbrev": "odp",
         "type_name": "odpadlá hodina",
+        "display_type": None,
+        "begin_time": None,
+        "end_time": None,
+        "subject_abbrev": None,
+        "class_abbrev": None,
+        "group_abbrev": None,
+        "room_abbrev": None,
+        "subject": "M",
         "is_cancelled": True,
     }
+    assert data["changes"][3]["subject"] == "M"
+    assert data["changes"][3]["room_abbrev"] == "21"
     assert report.changes.json() == data["changes"]
     assert SubstitutionReport().as_dict() == {
         "date_from": None,
@@ -202,7 +250,11 @@ def test_str_and_format():
         "2026-06-15 3. - 4. hod (10:00 - 11:40) M [Canceled] přednáška - odpadlá hodina"
     )
     assert str(Substitution(day=date(2026, 1, 1))) == "2026-01-01"
-    assert str(report.changes).count("\n") == 3
+    assert str(report.changes).count("\n") == 4
+    assert str(report.changes[3]) == (
+        "2026-06-17 6. hod (12:45 - 13:30) M uč. 21 [Substitution] "
+        "Suplování: Nováková Jana"
+    )
 
     text = report.format()
     assert text.startswith("změny v rozvrhu 2026-06-15 - 2026-06-29:\n")
