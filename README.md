@@ -81,6 +81,7 @@ Seznam škol se stahuje z veřejné služby Bakalářů a je dlouhý, proto ho o
 ```python
 from async_bakalari_api import Bakalari, Schools
 
+
 async def najdi_skolu() -> str:
     bakalari = Bakalari()
     schools = await bakalari.schools_list(town="Chomutov")
@@ -122,15 +123,27 @@ async with bakalari:
 import asyncio
 from datetime import date
 
-from async_bakalari_api import Absence, Bakalari, Events, Homeworks, Komens, Marks, Timetable
+from async_bakalari_api import (
+    Absence,
+    Bakalari,
+    Events,
+    Homeworks,
+    Komens,
+    Marks,
+    Timetable,
+)
 
 
 async def main() -> None:
-    bakalari = Bakalari(server, auto_cache_credentials=True, cache_filename="credentials.json")
+    bakalari = Bakalari(
+        server, auto_cache_credentials=True, cache_filename="credentials.json"
+    )
 
     async with bakalari:
         messages = await Komens(bakalari).fetch_messages()
-        print(f"Zpráv: {len(messages)}, nepřečtených: {sum(not m.read for m in messages)}")
+        print(
+            f"Zpráv: {len(messages)}, nepřečtených: {sum(not m.read for m in messages)}"
+        )
 
         marks = Marks(bakalari)
         await marks.fetch_marks()
@@ -168,10 +181,10 @@ async with Absence(bakalari) as absence:
 ```python
 komens = Komens(bakalari)
 
-messages = await komens.fetch_messages()          # přijaté zprávy
-noticeboard = await komens.fetch_noticeboard()    # nástěnka
+messages = await komens.fetch_messages()  # přijaté zprávy
+noticeboard = await komens.fetch_noticeboard()  # nástěnka
 unread = await komens.get_unread_messages()
-count = await komens.count_unread_messages()      # přímý dotaz na server
+count = await komens.count_unread_messages()  # přímý dotaz na server
 
 msg = messages.get_message_by_id("ID zprávy")
 today = messages.get_messages_by_date(date.today())
@@ -189,14 +202,14 @@ marks = Marks(bakalari)
 await marks.fetch_marks()
 
 subjects = await marks.get_subjects()
-new = await marks.get_new_marks()                 # jen nové známky, seskupené po předmětech
-unsigned = await marks.get_unconfirmed_marks()    # známky čekající na podpis rodiče
+new = await marks.get_new_marks()  # jen nové známky, seskupené po předmětech
+unsigned = await marks.get_unconfirmed_marks()  # známky čekající na podpis rodiče
 flat = await marks.get_flat(date_from=datetime(2026, 9, 1), order="desc")
-snapshot = await marks.get_snapshot()             # dict se subjects, marks_grouped a marks_flat
-summary = await marks.get_all_marks_summary()     # průměry a počty
+snapshot = await marks.get_snapshot()  # dict se subjects, marks_grouped a marks_flat
+summary = await marks.get_all_marks_summary()  # průměry a počty
 
-new_ids, new_items = await marks.diff_ids(previous_ids)   # co přibylo od minula
-await marks.async_sign_marks([s.id for s in unsigned])    # podepsání známek
+new_ids, new_items = await marks.diff_ids(previous_ids)  # co přibylo od minula
+await marks.async_sign_marks([s.id for s in unsigned])  # podepsání známek
 ```
 
 ### Timetable (rozvrh)
@@ -208,14 +221,19 @@ tt = Timetable(bakalari)
 
 week = await tt.fetch_actual(for_date=date(2026, 12, 21))
 permanent = await tt.fetch_permanent()
-class_week = await tt.fetch_actual(context=TimetableContext(kind="class", id="ID třídy"))
+class_week = await tt.fetch_actual(
+    context=TimetableContext(kind="class", id="ID třídy")
+)
 
 for day in week.days:
     print(day.date.date(), day.day_type, day.description)
     for atom in day.atoms:
         subject, teacher, room, groups = week.resolve(atom)
         hour = week.hours[atom.hour_id]
-        print(f"  {hour.caption}. {hour.begin_time} {subject.abbrev if subject else ''}", atom.change)
+        print(
+            f"  {hour.caption}. {hour.begin_time} {subject.abbrev if subject else ''}",
+            atom.change,
+        )
 ```
 
 Změny v rozvrhu (suplování, odpadlé hodiny, přesuny) jsou u hodiny v `atom.change`, typ dne je v `day.day_type`.
@@ -225,13 +243,15 @@ Změny v rozvrhu (suplování, odpadlé hodiny, přesuny) jsou u hodiny v `atom.
 ```python
 hw = Homeworks(bakalari)
 
-homeworks = await hw.fetch_homeworks(from_date=date(2026, 9, 1), to_date=date(2026, 12, 31))
+homeworks = await hw.fetch_homeworks(
+    from_date=date(2026, 9, 1), to_date=date(2026, 12, 31)
+)
 todo = homeworks.get_unfinished()
 math = homeworks.get_homeworks_by_subject("M")
 due = homeworks.get_homeworks_by_date(date.today(), date.today() + timedelta(days=7))
 
-count = await hw.count_actual()                   # počet úkolů k udělání podle serveru
-await hw.set_finished("ID úkolu")                 # označit jako hotový
+count = await hw.count_actual()  # počet úkolů k udělání podle serveru
+await hw.set_finished("ID úkolu")  # označit jako hotový
 filename, data = await hw.get_attachment("ID přílohy")
 ```
 
@@ -245,7 +265,7 @@ report = await Absence(bakalari).fetch()
 report.totals.ok, report.totals.missed, report.totals.unsolved
 report.percentage, report.percentage_threshold, report.over_threshold
 report.days_with_absence()
-report.subjects                                   # jen pokud to škola povoluje
+report.subjects  # jen pokud to škola povoluje
 report.as_dict()
 ```
 
@@ -254,7 +274,7 @@ report.as_dict()
 ```python
 events = Events(bakalari)
 
-mine = await events.fetch_my()                    # celý školní rok
+mine = await events.fetch_my()  # celý školní rok
 public = await events.fetch_public(from_date=date.today())
 everything = await events.fetch_all()
 
@@ -316,7 +336,7 @@ Knihovna loguje přes standardní `logging` a nabízí barevný strukturovaný f
 import logging
 from async_bakalari_api import configure_logging
 
-configure_logging(logging.DEBUG)   # nebo proměnná prostředí BAKALARI_LOG_LEVEL=DEBUG
+configure_logging(logging.DEBUG)  # nebo proměnná prostředí BAKALARI_LOG_LEVEL=DEBUG
 ```
 
 Chyby jsou ve jmenném prostoru `Ex`.
