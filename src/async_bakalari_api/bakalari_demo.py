@@ -679,7 +679,8 @@ def main() -> None:
 
     # Globální volby rekurzivního (podřetězcového) filtrování názvu města/školy
     parser.add_argument(
-        "-r--recursive",
+        "-r",
+        "--recursive",
         dest="recursive",
         action="store_true",
         default=True,
